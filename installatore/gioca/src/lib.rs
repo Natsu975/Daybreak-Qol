@@ -2,6 +2,7 @@
 mod archivi;
 mod boss;
 mod disegno;
+mod drago;
 mod finestra;
 pub mod registro;
 mod gioco;
@@ -80,6 +81,7 @@ trait Parla {
     /// Steam e' chiuso. `false`: lascia stare.
     fn aspetta_steam(&self) -> bool;
     fn manca_gioco(&self);
+    fn dici(&self, _: &str) {}
 }
 impl Parla for () {
     fn aspetta_steam(&self) -> bool {
@@ -97,6 +99,9 @@ impl Parla for finestra::Voce {
     }
     fn manca_gioco(&self) {
         self.stato("Non trovo il gioco: indicami nightreign.exe, di solito nella cartella Game.");
+    }
+    fn dici(&self, t: &str) {
+        self.stato(t);
     }
 }
 
@@ -116,6 +121,8 @@ fn gioca(d: &Path, modo: Modo, parla: &dyn Parla) -> Result<bool, String> {
     if gioco::gia_aperto() {
         return Err("Il gioco e' gia' aperto.".into());
     }
+    // senza la skin del drago si gioca lo stesso
+    let drago = drago::prepara(d, &exe, &|t| parla.dici(t));
     if !gioco::steam_pronto() {
         gioco::apri_steam();
         while !gioco::steam_pronto() {
@@ -124,6 +131,10 @@ fn gioca(d: &Path, modo: Modo, parla: &dyn Parla) -> Result<bool, String> {
             }
         }
     }
+    let _ = match &drago {
+        Ok(()) => fs::remove_file(d.join("skin/drago non montato.txt")),
+        Err(e) => fs::write(d.join("skin/drago non montato.txt"), format!("La skin del drago non c'e': {e}.")),
+    };
     gioco::avvia(&exe, &d.join("skin/dll/avvio.dll"), &testo).map(|_| true).map_err(|e| match fs::read_to_string(d.join("avvio.log")).ok().and_then(|t| Some(t.lines().rfind(|r| r.contains("non parte"))?.to_string())) {
         Some(r) => format!("{e}\n\n{}", r.trim()),
         None => e,

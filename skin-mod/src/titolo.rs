@@ -3,7 +3,7 @@
 //! Se manca qualcosa resta il titolo del gioco, col suo logo e il suo filmato.
 use crate::{comando::Comando, gioco::*, mouse, parti, scena::Pezzo, scrivi, tinta};
 use std::sync::{
-    atomic::{AtomicU32, Ordering::SeqCst},
+    atomic::{AtomicU32, AtomicU64, Ordering::SeqCst},
     Mutex, OnceLock,
 };
 use windows::Win32::UI::Input::KeyboardAndMouse::GetAsyncKeyState;
@@ -277,6 +277,24 @@ static DATI: OnceLock<Dati> = OnceLock::new();
 static APERTURA: AtomicU32 = AtomicU32::new(0);
 static PRONTA: AtomicU32 = AtomicU32::new(0);
 static FALLITA: AtomicU32 = AtomicU32::new(0);
+/// L'apertura a cui si e' tolto il foglio, e l'ultimo fotogramma del titolo.
+static TOLTE: AtomicU32 = AtomicU32::new(0);
+static ULTIMO: Orologio = Orologio(AtomicU64::new(0));
+/// Il foglio com'era nel gioco, finche' ci stanno le nostre immagini.
+static SUO: Mutex<Option<tinta::Tolti>> = Mutex::new(None);
+struct Orologio(AtomicU64);
+impl Orologio {
+    fn adesso() -> u64 {
+        static DA: OnceLock<std::time::Instant> = OnceLock::new();
+        DA.get_or_init(std::time::Instant::now).elapsed().as_millis() as u64
+    }
+    fn segna(&self) {
+        self.0.store(Self::adesso(), SeqCst);
+    }
+    fn elapsed_ms(&self) -> u64 {
+        Self::adesso().saturating_sub(self.0.load(SeqCst))
+    }
+}
 struct Aperta {
     finestra: usize,
     menu: bool,
@@ -306,8 +324,10 @@ fn leggi_dati(mut b: Vec<u8>) -> Result<Dati, String> {
         .ok_or("intro.bin: vene sbagliate")?;
     Ok((s, b, vene))
 }
-/// Mette le nostre immagini nel foglio. Il logo del gioco e' li' solo per noi: nessun altro lo usa.
+/// Mette le nostre immagini nel foglio. Il logo del gioco si rivede nel finale, dopo Heolstor: la prima volta se ne tiene una
+/// copia, e fuori dal titolo torna al suo posto.
 fn metti_immagini() -> Result<(), String> {
+    let mut suo = SUO.lock().map_err(|_| "copia del logo persa")?;
     let (_, b, _) = DATI.get().ok_or("senza dati")?;
     let mut gx = 0;
     parti::scorri_archivio(|n, g| {
@@ -319,13 +339,59 @@ fn metti_immagini() -> Result<(), String> {
     let (mut da, mut errori) = (TESTA, vec![]);
     for m in MISURE {
         let lungo = (m[0] * m[1]) as usize;
-        match tinta::metti_foglio(r, m, &b[da..da + lungo]) {
+        let b = &b[da..da + lungo];
+        // se la copia c'e' gia', nel foglio ci sono le nostre: non vanno prese per quelle del gioco
+        let esito = if suo.is_some() { tinta::metti_foglio(r, m, b) } else { tinta::cambia_foglio(r, m, b).map(|t| *suo = Some(t)) };
+        match esito {
             Ok(()) => return Ok(()),
             Err(x) => errori.push(x),
         }
         da += lungo;
     }
     Err(errori.join("; "))
+}
+/// Aspetta che il titolo si chiuda e rimette il logo del gioco. Se intanto il titolo si riapre ci pensa quello nuovo.
+fn rimetti_dopo(n: u32) {
+    while !finito(ULTIMO.elapsed_ms()) {
+        if APERTURA.load(SeqCst) != n {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(250));
+    }
+    let Ok(mut suo) = SUO.lock() else { return };
+    if APERTURA.load(SeqCst) != n {
+        return;
+    }
+    // se il titolo era solo bloccato, al prossimo fotogramma le nostre tornano
+    PRONTA.store(0, SeqCst);
+    TOLTE.store(n, SeqCst);
+    if let Some(t) = suo.take() {
+        scrivi(&format!("[titolo] logo del gioco rimesso: {:?}", tinta::rimetti(t).err()));
+    }
+}
+fn finito(ms: u64) -> bool {
+    ms > 3000
+}
+fn prepara(n: u32) {
+    std::thread::spawn(move || {
+        let mut e = Err(String::new());
+        for _ in 0..200 {
+            e = metti_immagini();
+            if e.is_ok() {
+                PRONTA.store(n, SeqCst);
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+        if e.is_err() {
+            FALLITA.store(n, SeqCst);
+        }
+        let bene = e.is_ok();
+        scrivi(&format!("[titolo] immagini al loro posto: {:?}", e.err()));
+        if bene {
+            rimetti_dopo(n);
+        }
+    });
 }
 /// Tasti della tastiera, del mouse e del controller premuti adesso, uno per bit.
 fn tasti(c: &mut Comando) -> [u64; 5] {
@@ -360,6 +426,7 @@ unsafe extern "system" fn aggiorna(d: usize, dt: f32, x: usize) -> usize {
 unsafe fn fotogramma(d: usize, dt: f32) {
     let Some((s, _, vene)) = DATI.get() else { return };
     let Ok(mut g) = APERTA.lock() else { return };
+    ULTIMO.segna();
     let menu = *((d + PREMUTO) as *const u8) != 0;
     // finestra nuova, o tornata all'inizio allo stesso indirizzo
     if g.as_ref().is_none_or(|a| a.finestra != d || (a.menu && !menu)) {
@@ -367,21 +434,13 @@ unsafe fn fotogramma(d: usize, dt: f32) {
         let giu = tasti(&mut comando);
         *g = Some(Aperta { finestra: d, menu, titolo: Titolo::nuovo(s.clone(), vene.clone()), comando, giu, nascosti: false, versione: false, messi: vec![] });
         let n = APERTURA.fetch_add(1, SeqCst) + 1;
-        std::thread::spawn(move || {
-            let mut e = Err(String::new());
-            for _ in 0..200 {
-                e = metti_immagini();
-                if e.is_ok() {
-                    PRONTA.store(n, SeqCst);
-                    break;
-                }
-                std::thread::sleep(std::time::Duration::from_millis(50));
-            }
-            if e.is_err() {
-                FALLITA.store(n, SeqCst);
-            }
-            scrivi(&format!("[titolo] immagini al loro posto: {:?}", e.err()));
-        });
+        prepara(n);
+    } else {
+        // il gioco era rimasto fermo a lungo sul titolo: si rimettono le nostre
+        let n = APERTURA.load(SeqCst);
+        if TOLTE.compare_exchange(n, 0, SeqCst, SeqCst).is_ok() {
+            prepara(n);
+        }
     }
     let a = g.as_mut().unwrap();
     a.menu = menu;
@@ -462,6 +521,12 @@ mod prove {
         assert!(Scelte::da("runa_y 400\n").is_none() && !scelte().gia_li);
         assert_eq!((scelte().inciso, scelte().ritmo), ([315.0, 0.75], 3.4));
         assert!(leggi_dati(vec![0; 9]).is_err());
+    }
+    #[test]
+    fn il_logo_torna_solo_a_titolo_chiuso() {
+        ULTIMO.segna();
+        // gli scatti di un paio di secondi al titolo sono normali: non contano come chiuso
+        assert!(!finito(ULTIMO.elapsed_ms()) && !finito(2000) && finito(3001));
     }
     #[test]
     fn all_inizio_e_grigio() {

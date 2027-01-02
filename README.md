@@ -64,6 +64,7 @@ Allo specchio, in **Cambia aspetto**, premi **2**.
 - Barre della **Luminosità** e della **Lucidità**: ogni pezzo può diventare più opaco o più lucido
 - Si usa con mouse, controller o sola tastiera: frecce per muoversi, **F** sceglie, **Q** torna indietro, **4** salva, **3** apre il selettore, **W A S D** la tinta, **1** e **2** la luce
 - 32 colori pronti per la pelle, 32 per i capelli e 8 preset salvabili per ogni skin
+- Una skin in più per il Selvaggio, l'armatura del drago: il launcher la prepara da solo al primo avvio e si sceglie allo specchio
 - Elenco dei colori già usati e ritorno all'originale, per una parte o per tutto
 - Anteprima dal vivo sul personaggio; i colori restano anche al riavvio
 

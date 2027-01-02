@@ -184,6 +184,11 @@ pub fn metti_foglio(r: usize, misure: [u32; 2], blocchi: &[u8]) -> std::result::
     const BC7: [DXGI_FORMAT; 3] = [DXGI_FORMAT_BC7_TYPELESS, DXGI_FORMAT_BC7_UNORM, DXGI_FORMAT_BC7_UNORM_SRGB];
     unsafe { posa(r, misure, &BC7, &[[0, 0]], misure, &[blocchi], false) }.map_err(|x| x.to_string())?.map(|_| ())
 }
+/// Come `metti_foglio`, ma restituisce quello che c'era prima, da ridare a `rimetti`.
+pub fn cambia_foglio(r: usize, misure: [u32; 2], blocchi: &[u8]) -> std::result::Result<Tolti, String> {
+    const BC7: [DXGI_FORMAT; 3] = [DXGI_FORMAT_BC7_TYPELESS, DXGI_FORMAT_BC7_UNORM, DXGI_FORMAT_BC7_UNORM_SRGB];
+    unsafe { posa(r, misure, &BC7, &[[0, 0]], misure, &[blocchi], true) }.map_err(|x| x.to_string())?.and_then(|t| t.ok_or("copia mancante".into()))
+}
 pub fn rimetti(t: Tolti) -> std::result::Result<(), String> {
     unsafe { ridai(&t) }.map_err(|x| {
         // la scheda video potrebbe leggerla ancora

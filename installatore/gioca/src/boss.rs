@@ -108,11 +108,11 @@ fn null() -> V {
     std::ptr::null()
 }
 /// Un file originale del gioco, com'e' sul disco. `None` se non c'e' (le traduzioni e i file nuovi di Daybreak).
-fn originale(a: &Archivi, gioco: &Path, nome: &str) -> Option<Vec<u8>> {
+pub fn originale(a: &Archivi, gioco: &Path, nome: &str) -> Option<Vec<u8>> {
     if nome == "regulation.bin" { fs::read(gioco.with_file_name(nome)).ok() } else { a.leggi(&format!("/{nome}")) }
 }
 /// Il contenuto vero di un file, e come richiuderlo.
-fn dentro(o: &Oodle, nome: &str, d: &[u8]) -> Option<Vec<u8>> {
+pub fn dentro(o: &Oodle, nome: &str, d: &[u8]) -> Option<Vec<u8>> {
     if nome == "regulation.bin" {
         let t = aes(d.get(16..)?, d[..16].try_into().ok()?, false)?;
         return Some(o.apri(&t)?.0);
@@ -121,7 +121,7 @@ fn dentro(o: &Oodle, nome: &str, d: &[u8]) -> Option<Vec<u8>> {
 }
 
 /// Differenza: pezzi presi dal file di partenza o scritti qui. Ogni voce: quanti byte nuovi, quanti da copiare, da dove.
-fn applica(vecchio: &[u8], voci: &[u8], nuovi: &[u8], lungo: usize) -> Option<Vec<u8>> {
+pub fn applica(vecchio: &[u8], voci: &[u8], nuovi: &[u8], lungo: usize) -> Option<Vec<u8>> {
     let (mut r, mut n) = (Vec::with_capacity(lungo), 0usize);
     for v in voci.chunks_exact(12) {
         let g = |i: usize| u32::from_le_bytes(v[i..i + 4].try_into().unwrap()) as usize;
@@ -151,25 +151,25 @@ impl<'a> Lettore<'a> {
         std::str::from_utf8(self.n(n)?).ok()
     }
 }
-struct Diverso<'a> {
+pub struct Diverso<'a> {
     /// dell'originale del gioco da attaccare in coda a quello di Daybreak; tutta a zero se non serve
     gioco: &'a [u8],
-    lungo: usize,
-    testa: &'a [u8],
-    livello: i32,
-    voci: &'a [u8],
-    nuovi: &'a [u8],
+    pub lungo: usize,
+    pub testa: &'a [u8],
+    pub livello: i32,
+    pub voci: &'a [u8],
+    pub nuovi: &'a [u8],
 }
-struct Uno<'a> {
-    nome: &'a str,
-    da: &'a str,
+pub struct Uno<'a> {
+    pub nome: &'a str,
+    pub da: &'a str,
     /// del file di partenza, com'e' sul disco
-    impronta: &'a [u8],
+    pub impronta: &'a [u8],
     /// del contenuto finale, prima di comprimerlo
-    finale: &'a [u8],
-    diverso: Option<Diverso<'a>>,
+    pub finale: &'a [u8],
+    pub diverso: Option<Diverso<'a>>,
 }
-fn leggi(d: &[u8]) -> Option<(&str, Vec<Uno<'_>>)> {
+pub fn leggi(d: &[u8]) -> Option<(&str, Vec<Uno<'_>>)> {
     let mut l = Lettore(d);
     if l.n(8)? != SEGNO {
         return None;
@@ -276,11 +276,11 @@ fn spazio(d: &Path) -> Option<u64> {
 
 /// Serve solo a noi, per scrivere boss_e_armi.dat dal pacchetto fatto e dalla copia di Daybreak.
 #[cfg(test)]
-mod prove {
+pub mod prove {
     use super::*;
     use std::collections::HashMap;
     /// Confronta a blocchi: prima si cercano quelli uguali, poi si allargano avanti e indietro.
-    fn confronta(vecchio: &[u8], nuovo: &[u8]) -> (Vec<u8>, Vec<u8>) {
+    pub fn confronta(vecchio: &[u8], nuovo: &[u8]) -> (Vec<u8>, Vec<u8>) {
         let b = if nuovo.len() > 200 << 20 { 256 } else { 24 };
         let passo = if b == 24 { 8 } else { 256 };
         const P: u64 = 0x9E37_79B9_7F4A_7C15;

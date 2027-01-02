@@ -6,13 +6,15 @@ use gioca::{novita, Domanda, Icona, Pacchetto, Voce};
 use std::{collections::BTreeSet, fs, io, path::{Path, PathBuf}};
 
 /// (dove, dati, si sostituisce se c'e' gia'). Le .dll, il .dat, il .bin e l'.exe sono compressi da build.rs.
-const FILE: [(&str, &[u8], bool); 13] = [
+const FILE: [(&str, &[u8], bool); 14] = [
     ("skin/dll/skin_personalizzate.dll", include_bytes!(concat!(env!("OUT_DIR"), "/skin_personalizzate.lzms")), true),
     // il programma che avvia il gioco (gioca/) e la libreria che ci mette dentro (avvio/)
     ("skin/dll/avvio.dll", include_bytes!(concat!(env!("OUT_DIR"), "/avvio.lzms")), true),
     (GIOCA, include_bytes!(concat!(env!("OUT_DIR"), "/gioca.lzms")), true),
     // da questo il launcher prepara boss e armi in piu' con la copia di Daybreak di chi gioca: differenze e impronte, non i file
     ("skin/boss_e_armi.dat", include_bytes!(concat!(env!("OUT_DIR"), "/boss_e_armi.lzms")), true),
+    // la skin del drago, solo la parte nostra: il launcher la monta col costume del gioco (gioca/src/drago.rs)
+    ("skin/drago.lzms", include_bytes!("../dati/drago.lzms"), true),
     ("skin/dll/skin_nuove.txt", include_bytes!("../dati/skin_nuove.txt"), false),
     ("skin/mod/menu/01_071_SkinEditor.gfx", include_bytes!("../dati/01_071_SkinEditor.gfx"), true),
     ("skin/mod/parts/METTI QUI LE SKIN.txt", include_bytes!("../dati/METTI QUI LE SKIN.txt"), false),
