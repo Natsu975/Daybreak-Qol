@@ -27,7 +27,7 @@ Incorpora dei file che qui non ci sono, perché derivano dal gioco o sono di alt
 - `skin_personalizzate.dll`: compilata qui sopra
 - `avvio.dll` e `gioca.exe`: `cargo build --release` in `avvio/` e in `gioca/`. `gioca.exe` va rifatto e ricopiato a ogni modifica del launcher, prima di compilare l'exe che lo contiene
 - `boss_e_armi.dat`: elenco, impronte e differenze di Daybreak come aggiunta. Lo scrive la prova `scrivi_dati` in `gioca/` (le cartelle da indicare sono scritte sopra la prova); `prepara_davvero` rifà il pacchetto da quel file e controlla che esca uguale. Va rifatto quando cambiano il pacchetto, Daybreak o il gioco
-- `drago.lzms`: la parte nostra della skin del drago (modello, texture, pesi), già compressa. Il resto lo prende il launcher da due costumi di Wylder nel gioco (`gioca/src/drago.rs`). Lo scrive la prova `drago::prove::scrivi_dati`, `prepara_davvero` lo rimonta e controlla che esca uguale
+- `drago.lzms`: la parte nostra della skin del drago (modello, texture, pesi), già compressa. Il resto lo prende il launcher dal costume di Wylder nel gioco (`gioca/src/drago.rs`). Lo scrive la prova `drago::prove::scrivi_dati`, `prepara_davvero` lo rimonta e controlla che esca uguale
 - `01_071_SkinEditor.gfx`: generata con `strumenti/crea_gfx.py` dal file `01_070_CommandList.gfx` del gioco
 - `intro/`: la schermata del titolo. `intro.bin` esce dalla pagina "Prova intro.html" (Esporta per il gioco), gli altri quattro da `strumenti/crea_intro.py`
 - `salto/`: i quattro file dell'arena, creati con `strumenti/crea_salto_arena.py` (all'inizio dello script c'è come si usa)

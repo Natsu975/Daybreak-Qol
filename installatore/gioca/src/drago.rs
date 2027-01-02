@@ -1,5 +1,5 @@
 //! La skin del drago per Wylder. Con la mod viaggia solo la parte nostra (skin/drago.lzms: modello, texture e pesi); scheletro,
-//! animazioni, stoffa e mani si prendono da due costumi che ci sono nel gioco di chi la usa. Si monta una volta, al primo avvio.
+//! animazioni, stoffa e mani si prendono dal costume che c'e' nel gioco di chi la usa. Si monta una volta, al primo avvio.
 use super::{archivi::Archivi, boss::{applica, dentro, impronta, leggi, originale, Oodle}};
 use std::{fs, path::Path};
 
@@ -139,7 +139,7 @@ mod prove {
         b(&mut d, b"");
         d.extend(2u32.to_le_bytes());
         for l in ["", "_l"] {
-            let (nome, base) = (format!("parts/bd_m_{MODELLO}{l}.partsbnd.dcx"), format!("parts/bd_m_5020{l}.partsbnd.dcx+parts/bd_m_5000{l}.partsbnd.dcx"));
+            let (nome, base) = (format!("parts/bd_m_{MODELLO}{l}.partsbnd.dcx"), format!("parts/bd_m_5000{l}.partsbnd.dcx"));
             let t = fs::read(da.join(nome.rsplit('/').next().unwrap())).unwrap();
             let (nuovo, testa) = o.apri(&t).unwrap();
             let (vecchio, io) = partenza(&o, &a, &exe, &base).unwrap();
