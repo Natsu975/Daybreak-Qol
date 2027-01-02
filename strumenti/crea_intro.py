@@ -3,7 +3,7 @@ uso: crea_intro.py cartella_originali cartella_uscita
 Negli originali, presi dagli archivi del gioco: 05_000_title.gfx, 05_001_title_logo.gfx, 01_common_h.sblytbnd.dcx, 01_common_l.sblytbnd.dcx.
 Serve NR=cartella con nr.py (apre i dcx con la libreria Oodle del gioco). Le immagini vere stanno in intro.bin, fatto dalla pagina
 "Prova intro.html": la mod (titolo.rs) le mette nel foglio SB_Provisional_0, dove il gioco tiene solo il suo logo."""
-import os, struct, sys
+import os, re, struct, sys
 sys.path.insert(0, os.environ.get('NR', '.')); import nr
 da, a = sys.argv[1:3]; os.makedirs(a, exist_ok=True)
 # posto di ogni immagine nel foglio 4096x1024, come POSTI nella pagina: x, y, larghezza, altezza
@@ -118,7 +118,12 @@ for v, k in (('h', 1), ('l', 2)):
             # il logo resta dov'e': si vede solo se le nostre immagini non sono arrivate
             righe = ''.join(f'\t<SubTexture name="MENU_Intro_{m}.png" x="{X // k}" width="{w // k}" y="{Y // k}" height="{H // k}" originalWidth="{w}" originalHeight="{H}" half="{k - 1}"/>\r\n' for m, (X, Y, w, H) in POSTI.items())
             e['data'] = e['data'].replace(b'</TextureAtlas>', righe.encode() + b'</TextureAtlas>'); n += 1
-    assert n == 1, f
+        if b'name="MENU_ItemIcon_09000.png"' in e['data']:
+            # il ritratto della skin del drago, in un posto vuoto: l'immagine ce la mette la mod (nuove.rs)
+            X, Y = 2568, 2824; posti = [[int(re.search(rb' ' + q + rb'="(\d+)"', m[0])[1]) for q in (b'x', b'y', b'width', b'height')] for m in re.finditer(rb'<SubTexture [^>]*>', e['data'])]
+            assert b'MENU_ItemIcon_09007.png' not in e['data'] and not any(x < X + 162 and x + w > X - 2 and y < Y + 162 and y + h_ > Y - 2 for x, y, w, h_ in posti)
+            e['data'] = e['data'].replace(b'</TextureAtlas>', f'\t<SubTexture name="MENU_ItemIcon_09007.png" x="{X}" width="160" y="{Y}" height="160" originalWidth="160" originalHeight="160" half="0"/>\r\n'.encode() + b'</TextureAtlas>'); n += 1
+    assert n == 2, f
     y = nr.rebnd(x, {e['id']: e['data'] for e in voci}); assert [(e['name'], e['data']) for e in nr.bnd(y)] == [(e['name'], e['data']) for e in voci]
     open(f'{a}/{f}', 'wb').write(nr.dcx(y, capo)); print(f, len(x), '->', len(y))
 print('05_001_title_logo.gfx', len(b), '->', len(g), 'strati', len(STRATI))

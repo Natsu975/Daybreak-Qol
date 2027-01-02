@@ -1041,6 +1041,7 @@ impl Stato {
                 *n = if su { (*n + 1).min(CONTI[k].massimo) } else { n.saturating_sub(1) };
             }
             Az::Reliquie(si) => self.s.sei_reliquie = si,
+            Az::Respawn(_) if self.s.rush => self.nega("Nella Boss Rush le vite infinite non ci sono"),
             Az::Respawn(si) => {
                 self.s.respawn = si;
                 self.dice(if si { "Vite infinite accese: a terra ti rialzi da solo. Salva o avvia per usarle" } else { "Vite infinite spente" });
@@ -2030,8 +2031,12 @@ impl Stato {
         z.scritta(r[0] + 16.0, r[1] + 24.0, r[2] - 30.0, 20.0, grigia, nome);
         z.zone.push((r, Az::Diff(d)));
     }
-    /// In alto, sempre in vista: a terra ci si rialza da soli, quante volte si vuole. `x`: dove finisce, a destra.
+    /// In alto, sempre in vista, ma solo contro un boss: nella Boss Rush non si puo'. A terra ci si rialza da soli, quante volte si vuole.
+    /// `dove`: dove finisce, a destra.
     fn vite(&self, z: &mut Tela, dove: [f32; 3]) -> f32 {
+        if self.s.rush {
+            return dove[0] + 40.0;
+        }
         Self::in_alto(z, dove, 90.0, "Vite infinite", &[("Spente", false), ("Accese", true)].map(|(t, si)| (t, self.s.respawn == si, Az::Respawn(si))))
     }
     /// Un nome e i suoi tastini, che finiscono in `x`. Restituisce dove comincia.
@@ -2610,6 +2615,13 @@ mod prove {
                 assert!(s.s.respawn == si && s.avviso.contains(if si { "accese" } else { "spente" }));
             }
         }
+        // nella Boss Rush no: niente tasto, e nemmeno si cambia
+        s.usa(Az::Rush(true));
+        fermo(&mut s);
+        assert!(!s.vista().zone.iter().any(|z| matches!(z.1, Az::Respawn(_))));
+        let prima = s.s.respawn;
+        s.usa(Az::Respawn(!prima));
+        assert_eq!(s.s.respawn, prima);
     }
     /// La Boss Rush sta nella stessa finestra: si sceglie la serie, la difficolta' e si parte, senza toccare le scelte dell'arena.
     #[test]

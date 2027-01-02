@@ -6,7 +6,7 @@ Serve Rust per Windows (`x86_64-pc-windows-msvc`). Per gli strumenti servono Pyt
 
 - `skin-mod/`: la mod (DLL, funzione iniziale `skin_init`)
 - `installatore/`: l'exe che si scarica. È il launcher con la mod dentro: il suo `main.rs` fa il pulsante «Installa»
-- `installatore/gioca/`: il launcher, usato sia come libreria dall'exe qui sopra sia come `Colourful Ascension.exe` nella cartella della mod: trova il gioco, lo avvia fermo e ci mette la libreria. La finestra è in `disegno.rs` e `finestra.rs`, la console in `registro.rs`, la preparazione di boss e armi in `boss.rs` e `archivi.rs`, l'aggiornamento in `novita.rs`
+- `installatore/gioca/`: il launcher, usato sia come libreria dall'exe qui sopra sia come `Colourful Ascension.exe` nella cartella della mod: trova il gioco, lo avvia fermo e ci mette la libreria. La finestra è in `disegno.rs` e `finestra.rs`, la console in `registro.rs`, la preparazione di Daybreak in `boss.rs` e `archivi.rs`, l'aggiornamento in `novita.rs`
 - `installatore/avvio/`: `avvio.dll`, la libreria: file della mod, salvataggio a parte, rete. Viene da me3 0.14.0 (MIT), ridotto a Nightreign
 - `strumenti/`: gli script che generano la schermata dei colori e le zone delle texture
 
@@ -26,8 +26,8 @@ Incorpora dei file che qui non ci sono, perché derivano dal gioco o sono di alt
 
 - `skin_personalizzate.dll`: compilata qui sopra
 - `avvio.dll` e `gioca.exe`: `cargo build --release` in `avvio/` e in `gioca/`. `gioca.exe` va rifatto e ricopiato a ogni modifica del launcher, prima di compilare l'exe che lo contiene
-- `boss_e_armi.dat`: elenco, impronte e differenze del pacchetto di boss e armi. Lo scrive la prova `scrivi_dati` in `gioca/` (le cartelle da indicare sono scritte sopra la prova); `prepara_davvero` rifà il pacchetto da quel file e controlla che esca uguale. Va rifatto quando cambiano il pacchetto, Daybreak o il gioco
-- `drago.lzms`: la parte nostra della skin del drago (modello, texture, pesi), già compressa. Il resto lo prende il launcher dal costume di Wylder nel gioco (`gioca/src/drago.rs`). Lo scrive la prova `drago::prove::scrivi_dati`, `prepara_davvero` lo rimonta e controlla che esca uguale
+- `boss_e_armi.dat`: elenco, impronte e differenze di Daybreak come aggiunta. Lo scrive la prova `scrivi_dati` in `gioca/` (le cartelle da indicare sono scritte sopra la prova); `prepara_davvero` rifà il pacchetto da quel file e controlla che esca uguale. Va rifatto quando cambiano il pacchetto, Daybreak o il gioco
+- `drago.lzms`: la parte nostra della skin del drago (modello, texture, pesi), già compressa. Il resto lo prende il launcher da due costumi di Wylder nel gioco (`gioca/src/drago.rs`). Lo scrive la prova `drago::prove::scrivi_dati`, `prepara_davvero` lo rimonta e controlla che esca uguale
 - `01_071_SkinEditor.gfx`: generata con `strumenti/crea_gfx.py` dal file `01_070_CommandList.gfx` del gioco
 - `intro/`: la schermata del titolo. `intro.bin` esce dalla pagina "Prova intro.html" (Esporta per il gioco), gli altri quattro da `strumenti/crea_intro.py`
 - `salto/`: i quattro file dell'arena, creati con `strumenti/crea_salto_arena.py` (all'inizio dello script c'è come si usa)

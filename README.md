@@ -7,7 +7,7 @@ Mod per **Elden Ring Nightreign**: colori per skin e interfaccia, un'Arena con 1
 **[Scarica l'ultima versione](https://github.com/Natsu975/Colourful-Ascension/releases/latest)**
 
 - [Installazione](#installazione)
-- [Boss e armi di Elden Ring](#boss-e-armi-di-elden-ring)
+- [Daybreak, se la vuoi](#daybreak-se-la-vuoi)
 - [Funzioni](#funzioni)
 - [Limiti noti](#limiti-noti)
 
@@ -38,16 +38,21 @@ La prima volta il launcher può fare due domande:
 
 **Se il server non va** c'è `Avvia con Seamless.bat`: serve Seamless Co-op per Nightreign, con la cartella `SeamlessCoop` dentro `seamless`.
 
-## Boss e armi di Elden Ring
+## Daybreak, se la vuoi
 
-Sono facoltativi: **23 boss e 85 armi**. Non sono nella mod, **li aggiunge ognuno da sé**, una volta sola:
+Daybreak si può accendere **sopra questa mod**, come aggiunta facoltativa: boss, armi, reliquie, eventi e 82 boss in più nell'arena. Restano i nostri cielo, luci, Tavola Rotonda, menu, schermata del titolo e launcher. Non è nella mod, **la aggiunge ognuno da sé**, una volta sola:
 
 1. Scarica Daybreak 2.1.9 Hotfix-1 dalla pagina di chi lo fa ed estrailo in una cartella.
-2. Nel launcher premi **Aggiungi boss e armi**. Se te la chiede, indica quella cartella.
-3. Aspetta circa un minuto. Servono 2,5 GB liberi.
-4. Premi **Gioca**. Daybreak non serve più e si può cancellare.
+2. Nel launcher premi **Aggiungi Daybreak**. Se te la chiede, indica quella cartella.
+3. Aspetta qualche minuto. Servono 7 GB liberi.
+4. Premi **Gioca**. La cartella che hai scaricato non serve più e si può cancellare.
 
-Poi lo stesso pulsante li accende e li spegne. Per giocare insieme con quei boss e quelle armi li devono avere accesi tutti.
+Poi lo stesso pulsante la accende e la spegne.
+- **Spenta**, la mod è come se non ci fosse.
+- **Accesa**, ha un salvataggio suo (`NR0000.cb2`), che la prima volta parte da quello della mod. Quello che si ottiene da una parte non passa all'altra.
+- **In gruppo** la scelta deve essere uguale per tutti: sul server chi la ha accesa e chi no non si incontrano.
+
+Chi aveva già aggiunto boss e armi con una versione di prima deve rifarlo una volta: il pulsante diventa **Aggiorna Daybreak**.
 
 ![I passaggi scritti nel launcher](immagini/boss-e-armi.webp)
 
@@ -92,7 +97,7 @@ Nella lista delle spedizioni c'è la voce **Arena**: scegli contro chi combatter
 - **Boss Rush** *(di kyrei71)*: nove boss in una torre di tre piani, poi un Signore della Notte a sorte
 - **Torre** *(di kyrei71)*: si sale a piedi, tre boss per piano, con piani a tema, mercante e invasori
 - **Penombra** *(di kyrei71)*: la graduatoria della Boss Rush, da 0 a 9999 punti
-- **Mod menu** con **F9**, in ogni spedizione: giocatore, nemici, bersaglio, movimento e mondo
+- **Mod menu**, in ogni spedizione: giocatore, nemici, bersaglio, movimento e mondo
 
 Tutti i dettagli, e cosa è ancora da provare, sono in **[ARENA.md](ARENA.md)**.
 

@@ -11,7 +11,7 @@ const FILE: [(&str, &[u8], bool); 14] = [
     // il programma che avvia il gioco (gioca/) e la libreria che ci mette dentro (avvio/)
     ("skin/dll/avvio.dll", include_bytes!(concat!(env!("OUT_DIR"), "/avvio.lzms")), true),
     (GIOCA, include_bytes!(concat!(env!("OUT_DIR"), "/gioca.lzms")), true),
-    // da questo il launcher prepara boss e armi in piu' con la copia di Daybreak di chi gioca: differenze e impronte, non i file
+    // da questo il launcher prepara Daybreak come aggiunta, con la copia di chi gioca: differenze e impronte, non i file
     ("skin/boss_e_armi.dat", include_bytes!(concat!(env!("OUT_DIR"), "/boss_e_armi.lzms")), true),
     // la skin del drago, solo la parte nostra: il launcher la monta col costume del gioco (gioca/src/drago.rs)
     ("skin/drago.lzms", include_bytes!("../dati/drago.lzms"), true),
@@ -101,15 +101,16 @@ const SEAMLESS: &str = "@echo off\nstart \"\" \"%~dp0Colourful Ascension.exe\" -
 const LEGGIMI: &str = "COLOURFUL ASCENSION
 
 Per giocare: il collegamento \"Colourful Ascension\" sul desktop, oppure Colourful Ascension.exe in questa cartella.
-Si apre il launcher: Gioca, Aggiorna, Aggiungi boss e armi, Log. Si usa con mouse, rotella, tastiera e controller.
+Si apre il launcher: Gioca, Aggiorna, Aggiungi Daybreak, Log. Si usa con mouse, rotella, tastiera e controller.
 Avvia con Seamless.bat e' la riserva, se il server va giu': serve Seamless Co-op, con la cartella SeamlessCoop dentro \"seamless\".
 
 - Serve solo il gioco su Steam.
 - Per giocare con gli altri serve il file di Church Guard, cl_server_redirector.dll. Lo chiede \"Installa\"; per metterlo dopo, copialo in \"server\":
   https://www.nexusmods.com/eldenringnightreign/mods/505
   Senza, si gioca da soli.
-- \"Aggiungi boss e armi\" mette i boss e le armi di Elden Ring. I file li prende dalla tua copia di Daybreak 2.1.9 Hotfix-1,
-  una volta sola: dopo Daybreak si puo' cancellare. Servono 2,5 GB liberi. Per giocare insieme li devono avere accesi tutti.
+- \"Aggiungi Daybreak\" e' facoltativo: mette i contenuti di Daybreak 2.1.9 Hotfix-1 (boss, armi, reliquie, eventi) presi dalla tua copia,
+  una volta sola: dopo la copia si puo' cancellare. Servono 7 GB liberi. Lo stesso pulsante la accende e la spegne.
+  Accesa ha un salvataggio suo (NR0000.cb2), che parte da quello della mod. Nel gruppo la scelta dev'essere uguale per tutti.
 - Il salvataggio e' a parte (NR0000.ca2): quello del gioco e quello di Daybreak non vengono toccati.
 - Se non parte, premi Log: c'e' scritto perche'. Se sparisce un file, guarda se l'ha tolto l'antivirus.
 - Per toglierla basta cancellare questa cartella e i collegamenti.

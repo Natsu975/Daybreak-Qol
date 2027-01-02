@@ -1206,7 +1206,7 @@ mod prova_drago {
         let (k, v) = ("prova drago", super::voci(&["BD_M_7000_a"], &[]));
         super::usa_pronto(k, &v, 0);
         let d = super::di(k);
-        for (zona, c) in [("Tutina", vestiti), ("Gonna", vestiti), ("Mantello", mantello), ("Cintura", cuoio), ("Corazza", armi), ("Elmo", armi), ("Artiglio", armi)] {
+        for (zona, c) in [("Tutina", vestiti), ("Gonna", vestiti), ("Mantello", mantello), ("Cintura", cuoio), ("Corazza", armi), ("Elmo", armi), ("Guanti", armi)] {
             assert_eq!(d.get(&format!("BD_M_7000_a#{zona}")), Some(&c), "{zona}");
         }
     }

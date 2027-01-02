@@ -552,7 +552,8 @@ fn passo(fatto: &mut Fatto) {
         let trovate = ALTARI.iter().filter(|n| c(**n)).count() as u8;
         consegna::chiedi(consegna::Consegna::rush(quanti, caduti, trovate, false));
     }
-    consegna::rialza(dentro && fatto.respawn);
+    // solo in arena: nella Boss Rush mai, nemmeno se sono rimaste accese
+    consegna::rialza(dentro && fatto.respawn && !rush);
     if fatto.visto != Some(v) {
         scrivi(&format!("[motore] {v:?}, interruttore del menu {:?}", acceso(g, MENU)));
         if fatto.visto.is_none_or(|p| racconta(p) != racconta(v)) {

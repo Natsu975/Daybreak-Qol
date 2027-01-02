@@ -390,17 +390,18 @@ impl Quadro<'_> {
         }
         Ok(())
     }
-    /// Boss e armi non viaggiano con la mod: qui c'e' scritto cosa deve fare chi li vuole.
+    /// Daybreak non viaggia con la mod: qui c'e' scritto cosa deve fare chi la vuole.
     fn passi(&self, raggio: f32) -> Result<()> {
         let p = foglio(self.l, self.a);
-        let (x, largo) = self.riquadro(p, raggio, "Boss e armi di Elden Ring")?;
+        let (x, largo) = self.riquadro(p, raggio, "Daybreak, se la vuoi")?;
         let normale = NORMALE;
-        let (s, ..) = self.testo("Non sono dentro la mod: li aggiungi tu, una volta sola.", normale, largo)?;
+        let (s, ..) = self.testo("Boss, armi, reliquie ed eventi in più. La aggiungi tu, una volta sola.", normale, largo)?;
         self.scrivi(&s, x, p.top + 62., 0xebcf99ff)?;
         let riga: ID2D1Brush = self.pieno(0xd1b47b38)?.cast()?;
         self.linea(x, p.top + 98., largo, &riga);
         let daybreak = format!("Scarica Daybreak {} dalla pagina di chi lo fa ed estrailo in una cartella.", crate::boss::VERSIONE_DAYBREAK);
-        for (i, t) in [daybreak.as_str(), "Premi «Aggiungi boss e armi». Se te la chiede, indica quella cartella.", "Aspetta circa un minuto: fa tutto il launcher. Servono 2,5 GB liberi.", "Fatto, premi «Gioca». Daybreak non serve più: puoi cancellarlo."].iter().enumerate() {
+        let dove = format!("Aspetta qualche minuto: fa tutto il launcher. Servono {} GB liberi.", crate::boss::SPAZIO);
+        for (i, t) in [daybreak.as_str(), "Premi «Aggiungi Daybreak». Se te la chiede, indica quella cartella.", dove.as_str(), "Fatto, premi «Gioca». Quella cartella non serve più: puoi cancellarla."].iter().enumerate() {
             let y = p.top + 132. + 46. * i as f32;
             unsafe {
                 let e = D2D1_ELLIPSE { point: Vector2 { X: x + 15., Y: y }, radiusX: 14.5, radiusY: 14.5 };
@@ -413,7 +414,7 @@ impl Quadro<'_> {
             self.scrivi(&s, x + 46., y - a / 2., 0xf0e1c3ff)?;
         }
         self.linea(x, p.top + 302., largo, &riga);
-        let (s, _, a) = self.testo("Per giocare insieme con quei boss e quelle armi li devono avere accesi tutti.", Stile { grande: 13., ..normale }, largo)?;
+        let (s, _, a) = self.testo("Lo stesso pulsante la accende e la spegne. Nel gruppo la scelta dev'essere uguale per tutti.", Stile { grande: 13., ..normale }, largo)?;
         self.scrivi(&s, x, p.top + 332. - a / 2., 0xdcc397ff)?;
         self.pulsante(Capito, Icona::Si, "Ho capito", false)
     }
@@ -477,7 +478,7 @@ impl Quadro<'_> {
         unsafe { t.FillRoundedRectangle(&Self::tondo(p, 0., 19.), &self.pieno(if su { 0x3e3020ff } else { 0x211c14b0 })?) };
         self.bordo(p, 0.5, 18.5, 1., if su { 0xa58956ff } else { 0xa5895690 })?;
         let piccolo = Stile { grande: 12.5, peso: DWRITE_FONT_WEIGHT_SEMI_BOLD, spazio: 0.2, titoli: false };
-        let (s, lt, h) = self.testo("Come aggiungere boss e armi", piccolo, 240.)?;
+        let (s, lt, h) = self.testo("Come aggiungere Daybreak", piccolo, 240.)?;
         let (x, y) = ((p.left + p.right - lt - 26.) / 2., (p.top + p.bottom) / 2.);
         self.scrivi(&s, x + 26., y - h / 2., 0xebcf99ff)?;
         unsafe { t.DrawEllipse(&D2D1_ELLIPSE { point: Vector2 { X: x + 9., Y: y }, radiusX: 8.5, radiusY: 8.5 }, &self.pieno(0xebcf99ff)?, 1.2, None) };

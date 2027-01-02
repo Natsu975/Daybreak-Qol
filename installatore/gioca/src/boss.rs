@@ -1,4 +1,4 @@
-//! Boss e armi in piu': si preparano sul PC di chi gioca, dalla sua copia di Daybreak. Con la mod viaggiano solo l'elenco dei file,
+//! Daybreak come aggiunta: si prepara sul PC di chi gioca, dalla sua copia. Con la mod viaggiano solo l'elenco dei file,
 //! le impronte e le nostre differenze (skin/boss_e_armi.dat). Daybreak si legge e basta, e dopo non serve piu'.
 use std::{fs, path::{Path, PathBuf}};
 use windows::{core::{s, HSTRING}, Win32::{Foundation::HMODULE, Security::Cryptography::*, System::LibraryLoader::{GetProcAddress, LoadLibraryW}}};
@@ -9,6 +9,22 @@ pub const VERSIONE_DAYBREAK: &str = "2.1.9 Hotfix-1";
 pub const CARTELLA: &str = "boss e armi/mod";
 pub const FERMATO: &str = "Fermato: non e' cambiato niente.";
 const ELENCO: &str = "arena/boss_aggiunti.txt";
+/// Fino alla 2.0.5 c'erano solo boss e armi: quel pacchetto va rifatto.
+const FATTO: &str = "boss e armi/versione.txt";
+const QUALE: &str = "2";
+/// Quanto serve libero sul disco, in GB.
+pub const SPAZIO: u64 = 7;
+/// Il salvataggio di quando Daybreak e' acceso: ha reliquie ed effetti che il gioco da solo non conosce.
+pub const SALVATAGGIO: &str = "NR0000.cb2";
+/// Le librerie di Daybreak, com'erano quando l'abbiamo provato, e le loro impostazioni (senza impronta: uno puo' averle cambiate).
+pub const LIBRERIE: [(&str, &str); 3] = [
+    ("dll/custom_drop_fxrs.dll", "477933c2c30722ecf281b11514102bbec1be86409be2e77659a2a9be7385f921"),
+    ("dll/unlock_wwise_states_nr.dll", "c9e13a2226c6eaca8c7cf8bc00a2f78865892cce9f65ef77c1fdd65ea1642db1"),
+    ("tools/ChanceSetter.dll", "cf33fa2ece515b2635308b6524a1af7cce3bda2af94765ac8b5f6c53ac5775d4"),
+];
+const IMPOSTAZIONI: [&str; 3] = ["dll/custom_drop_fxrs.yaml", "dll/unlock_wwise_states_nr.yaml", "tools/ChanceSetter.ini"];
+/// Dove stanno librerie e impostazioni, accanto ai file.
+pub const ACCANTO: &str = "boss e armi";
 const BLOCCO: usize = 0x40000;
 const SEGNO: &[u8; 8] = b"CABOSS01";
 /// Chiave di regulation.bin, la stessa per tutti i giochi.
@@ -201,7 +217,43 @@ pub fn vicine(d: &Path) -> Option<PathBuf> {
     d.ancestors().skip(1).take(2).filter(|p| p.parent().is_some()).find_map(|p| fs::read_dir(p).ok()?.flatten().filter(|x| x.file_name().to_string_lossy().to_lowercase().contains("daybreak")).find_map(|x| daybreak(&x.path())))
 }
 pub fn pronto(d: &Path) -> bool {
+    c_e(d) && fs::read_to_string(d.join(FATTO)).is_ok_and(|t| t.trim() == QUALE) && LIBRERIE.iter().all(|l| d.join(ACCANTO).join(l.0).is_file())
+}
+fn c_e(d: &Path) -> bool {
     d.join(CARTELLA).join("regulation.bin").is_file() && d.join(ELENCO).is_file()
+}
+/// C'e' il pacchetto di una versione di prima.
+pub fn vecchio(d: &Path) -> bool {
+    c_e(d) && !pronto(d)
+}
+/// ChanceSetter cerca il salvataggio dall'estensione: deve guardare quello di quando Daybreak e' acceso.
+fn col_nostro_salvataggio(t: &str) -> Option<String> {
+    let mut fatto = false;
+    let r = t.split_inclusive('\n').map(|l| {
+        if l.split('=').next().is_some_and(|n| n.trim() == "autoExtension") {
+            fatto = true;
+            format!("autoExtension = .{}{}", SALVATAGGIO.rsplit('.').next().unwrap(), if l.ends_with("\r\n") { "\r\n" } else { "\n" })
+        } else { l.into() }
+    }).collect();
+    fatto.then_some(r)
+}
+/// Librerie e impostazioni, lette dalla copia di Daybreak: `da` e' la sua cartella mod.
+fn librerie(da: &Path) -> Result<Vec<(&'static str, Vec<u8>)>, String> {
+    let su = da.parent().unwrap_or(da);
+    let leggi = |n: &str| fs::read(su.join(n)).map_err(|_| format!("Nella cartella di Daybreak manca {n}.\nServe tutta la {VERSIONE_DAYBREAK}, non solo la cartella mod."));
+    let mut r = vec![];
+    for (n, io) in LIBRERIE {
+        let t = leggi(n)?;
+        if impronta(&t).iter().map(|x| format!("{x:02x}")).collect::<String>() != io {
+            return Err(format!("Questa copia di Daybreak e' diversa da quella che serve: {VERSIONE_DAYBREAK}.\nIl file diverso e' {n}."));
+        }
+        r.push((n, t));
+    }
+    for n in IMPOSTAZIONI {
+        let t = leggi(n)?;
+        r.push((n, if n.ends_with(".ini") { String::from_utf8(t).ok().and_then(|t| col_nostro_salvataggio(&t)).ok_or(format!("Non riesco a leggere {n}."))?.into_bytes() } else { t }));
+    }
+    Ok(r)
 }
 #[cfg(test)]
 fn si_puo(d: &Path) -> bool {
@@ -212,6 +264,7 @@ fn si_puo(d: &Path) -> bool {
 pub fn prepara(d: &Path, gioco: &Path, da: &Path, avanti: &mut dyn FnMut(f32, &str) -> bool) -> Result<(), String> {
     let dati = fs::read(d.join("skin/boss_e_armi.dat")).map_err(|_| "Manca un file della mod: premi Aggiorna o riapri l'installatore.")?;
     let (elenco, v) = leggi(&dati).ok_or("Un file della mod e' rovinato: riapri l'installatore.")?;
+    let accanto = librerie(da)?;
     let o = Oodle::nuova(gioco)?;
     let a = Archivi::nuovi(gioco).ok_or("Non riesco a leggere gli archivi del gioco.")?;
     let pesa = |u: &Uno| fs::metadata(da.join(u.da)).map(|m| m.len() * if u.diverso.is_some() { 4 } else { 1 }).unwrap_or(0) + 1;
@@ -220,8 +273,8 @@ pub fn prepara(d: &Path, gioco: &Path, da: &Path, avanti: &mut dyn FnMut(f32, &s
     let via = |p: &Path| if p.exists() { fs::remove_dir_all(p) } else { Ok(()) };
     via(&qui).map_err(|e| format!("Non riesco a preparare la cartella: {e}"))?;
     let libero = spazio(d);
-    if libero.is_some_and(|x| x < 2_500_000_000) {
-        return Err("Servono 2,5 GB liberi sul disco della mod.".into());
+    if libero.is_some_and(|x| x < SPAZIO * 1_000_000_000) {
+        return Err(format!("Servono {SPAZIO} GB liberi sul disco della mod."));
     }
     let r = (|| {
         for u in &v {
@@ -241,7 +294,7 @@ pub fn prepara(d: &Path, gioco: &Path, da: &Path, avanti: &mut dyn FnMut(f32, &s
                     if x.gioco != [0; 32] {
                         let g = originale(&a, gioco, u.nome).ok_or_else(male)?;
                         if impronta(&g) != x.gioco {
-                            return Err("Il gioco e' stato aggiornato: per boss e armi serve una versione nuova della mod.".into());
+                            return Err("Il gioco e' stato aggiornato: per Daybreak serve una versione nuova della mod.".into());
                         }
                         vecchio.extend(dentro(&o, u.nome, &g).ok_or_else(male)?);
                     }
@@ -261,7 +314,13 @@ pub fn prepara(d: &Path, gioco: &Path, da: &Path, avanti: &mut dyn FnMut(f32, &s
             fatto += pesa(u);
         }
         let _ = avanti(1., "");
-        via(&finale).and_then(|_| fs::rename(&qui, &finale)).and_then(|_| fs::create_dir_all(d.join("arena"))).and_then(|_| fs::write(d.join(ELENCO), elenco)).map_err(|e| format!("Non riesco a mettere i file al loro posto: {e}.\nSe il gioco e' aperto chiudilo."))
+        // da qui finche' non e' tutto al suo posto il pacchetto non vale
+        let _ = fs::remove_file(d.join(FATTO));
+        for (n, t) in &accanto {
+            let p = d.join(ACCANTO).join(n);
+            fs::create_dir_all(p.parent().unwrap()).and_then(|_| fs::write(&p, t)).map_err(|e| format!("Non riesco a scrivere {n}: {e}"))?;
+        }
+        via(&finale).and_then(|_| fs::rename(&qui, &finale)).and_then(|_| fs::create_dir_all(d.join("arena"))).and_then(|_| fs::write(d.join(ELENCO), elenco)).and_then(|_| fs::write(d.join(FATTO), QUALE)).map_err(|e| format!("Non riesco a mettere i file al loro posto: {e}.\nSe il gioco e' aperto chiudilo."))
     })();
     if r.is_err() {
         let _ = via(&qui);
@@ -332,6 +391,20 @@ pub mod prove {
         let t = vec![7u8; 64];
         assert!(aes(&aes(&t, [0; 16], true).unwrap(), [0; 16], false).unwrap() == t);
         assert!(leggi(b"CABOSS01").is_none() && leggi(b"altro").is_none());
+    }
+    #[test]
+    fn impostazioni() {
+        let t = "; autoExtension\r\n[save]\r\npath = auto\r\nautoExtension = .db2\r\nfine = 1\r\n";
+        assert_eq!(col_nostro_salvataggio(t).unwrap(), t.replace(".db2", ".cb2"));
+        assert!(col_nostro_salvataggio("[save]\r\n").is_none());
+        let d = std::env::temp_dir().join(format!("ca_daybreak_{}", std::process::id()));
+        for f in [&format!("{CARTELLA}/regulation.bin"), ELENCO] {
+            fs::create_dir_all(d.join(f).parent().unwrap()).unwrap();
+            fs::write(d.join(f), "x").unwrap();
+        }
+        // quello di prima non vale piu'
+        assert!(vecchio(&d) && !pronto(&d));
+        fs::remove_dir_all(d).unwrap();
     }
     fn cartella(k: &str) -> PathBuf {
         PathBuf::from(std::env::var(k).unwrap())
@@ -423,5 +496,10 @@ pub mod prove {
             }
         }
         assert!(fs::read(d.join(ELENCO)).unwrap() == fs::read(cartella("CA_ELENCO")).unwrap());
+        let su = cartella("CA_DAYBREAK").parent().unwrap().to_path_buf();
+        for n in LIBRERIE.iter().map(|l| l.0).chain(IMPOSTAZIONI) {
+            assert_eq!(fs::read(su.join(n)).unwrap() == fs::read(d.join(ACCANTO).join(n)).unwrap(), !n.ends_with(".ini"), "{n}");
+        }
+        assert!(fs::read_to_string(d.join(ACCANTO).join("tools/ChanceSetter.ini")).unwrap().contains("\nautoExtension = .cb2"));
     }
 }

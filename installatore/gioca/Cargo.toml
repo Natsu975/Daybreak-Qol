@@ -2,7 +2,7 @@
 [package]
 name = "gioca"
 # la stessa dell'installatore: serve per sapere se ce n'e' una nuova
-version = "2.0.5"
+version = "2.1.0"
 edition = "2021"
 publish = false
 

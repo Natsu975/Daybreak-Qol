@@ -1,5 +1,6 @@
 //! Skin in piu' nello specchio: riga dell'elenco -> oggetto -> aspetto -> pezzi -> file parts/bd_m_NNNN.
-use crate::{scrivi, tabelle::*};
+use crate::{gioco::*, penombra, scrivi, tabelle::*, tinta};
+use std::sync::{atomic::{AtomicU32, Ordering::SeqCst}, Mutex, OnceLock};
 
 pub struct Skin {
     /// 0..9, nell'ordine del gioco.
@@ -7,6 +8,40 @@ pub struct Skin {
     /// Posto libero dopo le skin originali: 0..2.
     pub posto: i32,
     pub modello: u16,
+}
+/// La skin del drago: l'unica con nome e ritratto suoi.
+const DRAGO: u16 = 7000;
+/// Il suo ritratto fra quelli degli oggetti: il posto e' scritto in 01_common_h/l.sblytbnd, l'immagine ce la mettiamo noi.
+const RITRATTO: u16 = 9007;
+const FOGLIO: &str = "SB_ItemIcon_1";
+const FOGLIO_MISURE: [u32; 2] = [4096, 4096];
+const DOVE: [u32; 2] = [2568, 2824];
+const LATO: u32 = 160;
+static IMMAGINE: &[u8] = include_bytes!("../dati/icona_drago.bin");
+/// Il suo numero fra gli oggetti; 0 se non c'e'.
+static OGGETTO: AtomicU32 = AtomicU32::new(0);
+/// I testi coi nomi degli oggetti.
+const NOMI: u32 = 10;
+fn nome() -> usize {
+    static N: OnceLock<Vec<u16>> = OnceLock::new();
+    N.get_or_init(|| "Drago antico\0".encode_utf16().collect()).as_ptr() as usize
+}
+/// Ogni testo del gioco passa di qui: il suo non c'e' in nessun file.
+unsafe extern "system" fn testo(elenco: usize, numero: u32, categoria: u32) -> usize {
+    let r = f::<unsafe extern "system" fn(usize, u32) -> usize>(0x27f5710)(elenco, numero);
+    if r == 0 && categoria == NOMI && numero != 0 && numero == OGGETTO.load(SeqCst) { nome() } else { r }
+}
+/// Il foglio dei ritratti resta sempre caricato: basta una volta.
+fn metti_ritratto() {
+    static TOLTO: Mutex<Option<tinta::Tolti>> = Mutex::new(None);
+    for _ in 0..600 {
+        std::thread::sleep(std::time::Duration::from_secs(1));
+        let Some(r) = penombra::cerca(FOGLIO) else { continue };
+        let messo = tinta::metti_pezzi(r, FOGLIO_MISURE, &[DOVE], LATO, &[IMMAGINE]);
+        scrivi(&format!("[nuove] ritratto del drago: {:?}", messo.as_ref().err()));
+        *TOLTO.lock().unwrap() = messo.ok();
+        return;
+    }
 }
 fn scrivi_i32(d: &mut [u8], o: usize, v: i32) {
     d[o..o + 4].copy_from_slice(&v.to_le_bytes());
@@ -29,6 +64,9 @@ fn righe(s: &Skin, t: &[Vec<u8>; 4]) -> Option<[Righe; 4]> {
     let mut o = riga(&t[1], 40000 + 100 * e + 50)?;
     scrivi_i32(&mut o, 0x20, oggetto);
     scrivi_i32(&mut o, 0xa8, aspetto);
+    if s.modello == DRAGO {
+        o[0x30..0x32].copy_from_slice(&RITRATTO.to_le_bytes());
+    }
     let mut a = riga(&t[2], 50000 + 100 * e)?;
     let mut p = vec![];
     for i in 0..4 {
@@ -45,6 +83,13 @@ fn righe(s: &Skin, t: &[Vec<u8>; 4]) -> Option<[Righe; 4]> {
 pub fn avvia(skin: Vec<Skin>) {
     if skin.is_empty() {
         return;
+    }
+    if let Some(s) = skin.iter().find(|s| s.modello == DRAGO) {
+        OGGETTO.store((40070 + 100 * s.eroe + 10 * s.posto) as u32, SeqCst);
+        if let Err(e) = devia_salto(0x27f4d49, 0x27f5710, testo as *const () as usize) {
+            scrivi(&format!("[nuove] il drago resta senza nome: {e}"));
+        }
+        std::thread::spawn(metti_ritratto);
     }
     std::thread::spawn(move || loop {
         std::thread::sleep(std::time::Duration::from_millis(300));
@@ -80,6 +125,12 @@ pub fn da_testo(t: &str) -> Vec<Skin> {
 
 #[cfg(test)]
 mod prove {
+    /// BC7: sedici byte ogni quattro per quattro, e gli angoli vanno a quattro a quattro.
+    #[test]
+    fn ritratto() {
+        assert_eq!(super::IMMAGINE.len() as u32, super::LATO * super::LATO);
+        assert!(super::DOVE.iter().all(|x| x % 4 == 0 && x + super::LATO <= 4096));
+    }
     #[test]
     fn legge_elenco() {
         let v = super::da_testo("2 0 7190\n# nota\n2 0 7191\n12 0 5\n5 1 7190 nome\n");

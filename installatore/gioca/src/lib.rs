@@ -35,6 +35,46 @@ pub enum Modo {
     Seamless,
 }
 
+/// Le impostazioni del server per chi ha Daybreak acceso: un gruppo suo, cosi' non si incontra mai chi l'ha spento. Al massimo 16 lettere.
+fn altro_gruppo(t: &str) -> String {
+    const NOME: &str = "CL_CUSTOM_SHARD_NAME";
+    let nuovo = |v: &str| format!("{NOME}={}DB", v.trim().chars().take(14).collect::<String>());
+    let mut fatto = false;
+    let mut r: String = t.split_inclusive('\n').map(|l| match l.split_once('=') {
+        Some((n, v)) if n.trim() == NOME => {
+            fatto = true;
+            nuovo(v) + "\r\n"
+        }
+        _ => l.into(),
+    }).collect();
+    if !fatto {
+        r += &format!("{}[cl_server_redirector]\r\n{}\r\n", if r.is_empty() || r.ends_with('\n') { "" } else { "\r\n" }, nuovo(""));
+    }
+    r
+}
+/// Il file del server legge le impostazioni che ha accanto: con Daybreak acceso se ne usa una copia, e l'originale resta com'e'.
+fn server_a_parte(d: &Path) -> Result<PathBuf, String> {
+    let (da, a) = (d.join("server/cl_server_redirector"), d.join(boss::ACCANTO).join("server/cl_server_redirector"));
+    (|| {
+        fs::create_dir_all(a.parent().unwrap())?;
+        fs::copy(da.with_extension("dll"), a.with_extension("dll"))?;
+        fs::write(a.with_extension("ini"), altro_gruppo(&String::from_utf8_lossy(&fs::read(da.with_extension("ini"))?)))
+    })().map_err(|e: std::io::Error| format!("Non riesco a preparare il server: {e}"))?;
+    Ok(a.with_extension("dll"))
+}
+/// La prima volta con Daybreak si parte da dove si era con la mod: `dati` e' la cartella dei salvataggi del gioco. Quello di prima resta com'e'.
+fn primo_salvataggio(dati: &Path) -> std::io::Result<()> {
+    for x in fs::read_dir(dati)?.flatten() {
+        let (da, a) = (x.path().join(SALVATAGGIO), x.path().join(boss::SALVATAGGIO));
+        if da.is_file() && !a.exists() {
+            let q = a.with_extension("cb2.nuovo");
+            fs::copy(&da, &q)?;
+            fs::rename(&q, &a)?;
+        }
+    }
+    Ok(())
+}
+
 /// Cosa dire alla libreria. Senza il file del server e le sue impostazioni non si va mai in linea: finirebbe su quello ufficiale.
 fn cosa_caricare(d: &Path, gioco: &Path, modo: Modo) -> Result<String, String> {
     let (libreria, mod_) = (d.join("skin/dll/skin_personalizzate.dll"), d.join("skin/mod"));
@@ -43,7 +83,11 @@ fn cosa_caricare(d: &Path, gioco: &Path, modo: Modo) -> Result<String, String> {
     }
     let mut t = String::new();
     let mut metti = |nome: &str, v: &dyn std::fmt::Display| t += &format!("{nome}={v}\n");
-    metti("salvataggio", &SALVATAGGIO);
+    let piu = modo == Modo::Boss;
+    if piu && !boss::pronto(d) {
+        return Err("Daybreak va aggiunto dal launcher: premi «Aggiungi Daybreak».".into());
+    }
+    metti("salvataggio", if piu { &boss::SALVATAGGIO } else { &SALVATAGGIO });
     if modo == Modo::Seamless {
         let nrsc = [d.join("seamless/SeamlessCoop/nrsc.dll"), gioco.with_file_name("SeamlessCoop").join("nrsc.dll")].into_iter().find(|p| p.is_file())
             .ok_or("Manca Seamless Co-op: metti la sua cartella SeamlessCoop dentro \"seamless\".")?;
@@ -51,16 +95,15 @@ fn cosa_caricare(d: &Path, gioco: &Path, modo: Modo) -> Result<String, String> {
         metti("dll", &nrsc.display());
     } else if d.join("server/cl_server_redirector.dll").is_file() && d.join("server/cl_server_redirector.ini").is_file() {
         metti("rete", &1);
-        metti("dll", &d.join("server/cl_server_redirector.dll").display());
+        metti("dll", &if piu { server_a_parte(d)? } else { d.join("server/cl_server_redirector.dll") }.display());
+    }
+    if piu {
+        boss::LIBRERIE.iter().for_each(|l| metti("dll", &d.join(boss::ACCANTO).join(l.0).display()));
     }
     metti("dll_mod", &libreria.display());
     metti("file", &mod_.display());
-    if modo == Modo::Boss {
-        let p = d.join("boss e armi/mod");
-        if !p.is_dir() {
-            return Err("Manca la cartella \"boss e armi\".".into());
-        }
-        metti("file", &p.display());
+    if piu {
+        metti("file", &d.join(boss::CARTELLA).display());
     }
     metti("cache", &d.join("skin/cache").display());
     metti("registro", &d.join("avvio.log").display());
@@ -120,6 +163,12 @@ fn gioca(d: &Path, modo: Modo, parla: &dyn Parla) -> Result<bool, String> {
     let testo = cosa_caricare(d, &exe, modo)?;
     if gioco::gia_aperto() {
         return Err("Il gioco e' gia' aperto.".into());
+    }
+    if modo == Modo::Boss {
+        let dati = PathBuf::from(std::env::var_os("APPDATA").unwrap_or_default()).join("Nightreign");
+        if dati.is_dir() {
+            primo_salvataggio(&dati).map_err(|e| format!("Non riesco a copiare il salvataggio per Daybreak: {e}"))?;
+        }
     }
     // senza la skin del drago si gioca lo stesso
     let drago = drago::prepara(d, &exe, &|t| parla.dici(t));
@@ -213,8 +262,37 @@ mod prove {
         fs::write(d.join("gioco/SeamlessCoop/nrsc.dll"), b"").unwrap();
         let s = t(Modo::Seamless).unwrap();
         assert!(s.contains("nrsc.dll") && s.contains("estensione=co2") && !s.contains("rete=") && !s.contains("redirector"));
-        fs::create_dir_all(d.join("boss e armi/mod")).unwrap();
-        assert_eq!(t(Modo::Boss).unwrap().matches("\nfile=").count(), 2);
+        let prima = t(Modo::Normale).unwrap();
+        fs::write(d.join("server/cl_server_redirector.ini"), "[cl_server_redirector]\r\nCL_SERVER_PASSWORD=x\r\nCL_CUSTOM_SHARD_NAME=ColourAscension\r\n").unwrap();
+        for f in ["mod/regulation.bin", "dll/custom_drop_fxrs.dll", "dll/unlock_wwise_states_nr.dll", "tools/ChanceSetter.dll"].map(|f| d.join("boss e armi").join(f)).into_iter().chain([d.join("arena/boss_aggiunti.txt")]) {
+            fs::create_dir_all(f.parent().unwrap()).unwrap();
+            fs::write(f, b"").unwrap();
+        }
+        assert!(t(Modo::Boss).is_err(), "pacchetto di una versione di prima");
+        fs::write(d.join("boss e armi/versione.txt"), "2").unwrap();
+        let b = t(Modo::Boss).unwrap();
+        assert!(b.matches("\nfile=").count() == 2 && b.matches("\ndll=").count() == 4 && b.contains("salvataggio=NR0000.cb2\n") && b.contains("rete=1"));
+        assert!(b.find("skin/mod").or(b.find("skin\\mod")).unwrap() < b.find("boss e armi/mod").unwrap());
+        // un gruppo suo sul server, e chi l'ha spento parte come se Daybreak non ci fosse
+        let i = fs::read_to_string(d.join("boss e armi/server/cl_server_redirector.ini")).unwrap();
+        assert_eq!(i, "[cl_server_redirector]\r\nCL_SERVER_PASSWORD=x\r\nCL_CUSTOM_SHARD_NAME=ColourAscensioDB\r\n");
+        assert!(t(Modo::Normale).unwrap() == prima && !prima.contains("boss e armi") && prima.contains("salvataggio=NR0000.ca2\n"));
+        assert!(fs::read_to_string(d.join("server/cl_server_redirector.ini")).unwrap().ends_with("=ColourAscension\r\n"));
+        fs::remove_dir_all(d).unwrap();
+    }
+
+    #[test]
+    fn gruppi_e_salvataggi() {
+        assert_eq!(altro_gruppo("a=1\n;CL_CUSTOM_SHARD_NAME=no\nCL_CUSTOM_SHARD_NAME = Noi\nb=2"), "a=1\n;CL_CUSTOM_SHARD_NAME=no\nCL_CUSTOM_SHARD_NAME=NoiDB\r\nb=2");
+        assert_eq!(altro_gruppo(""), "[cl_server_redirector]\r\nCL_CUSTOM_SHARD_NAME=DB\r\n");
+        let d = cartella("salvataggi");
+        for (f, t) in [("1/NR0000.ca2", "mio"), ("1/NR0000.sl2", "gioco"), ("2/NR0000.ca2", "mio"), ("2/NR0000.cb2", "avanti"), ("3/NR0000.sl2", "gioco")] {
+            fs::create_dir_all(d.join("s").join(f).parent().unwrap()).unwrap();
+            fs::write(d.join("s").join(f), t).unwrap();
+        }
+        primo_salvataggio(&d.join("s")).unwrap();
+        let l = |f: &str| fs::read_to_string(d.join("s").join(f)).ok();
+        assert!(l("1/NR0000.cb2").unwrap() == "mio" && l("1/NR0000.ca2").unwrap() == "mio" && l("2/NR0000.cb2").unwrap() == "avanti" && l("3/NR0000.cb2").is_none());
         fs::remove_dir_all(d).unwrap();
     }
 

@@ -4,301 +4,301 @@ bd_m_2740[head]_a	-	Copricapo|V-|3c3d3f|17191b
 bd_m_2745[body]_a	20239	Abito|V-|3c3b3e	Copricapo|V-|3d3d3f	Maniche|V-|3d3c3e	Stivali|C-|3a383a	Guanti|C-|3b3939
 bd_m_2745[head]_a	-	Copricapo|V-|46262d
 bd_m_2745[parts]_a	29184	Gonna|Vs|432f2d	Busto|Vs|666261	Abito|Vs|412c29	Maniche|Vs|402823	Pantaloni|Vs|726e6c	Cintura|Vs|635e5d
-bd_m_5000_a	1759167	Gonna|Vs2.5|252735	Busto|V-2.5|292b39	Busto|Cc|332721	Stivali|Cc1.8|2d1f19|+6d5e4d	Guanti|Cc|453526|3b2008	Corazza|M-1.7|71726f	Elmo|M-1.7|757673|2e1c1a	Bracciali|M-1.7|6e6f6c	Pantaloni|V-2.5|4b4745	Maniche|Cc|412b18	Pantaloni|Cc|34251b	Cintura|V-2.5|262736	Gorgiera|M-1.7|848784	Copricapo|V-2.3|102a3a|33393a|3f2c1b	Maglia di ferro|Mg2.7|313031	Maniche|V-2.5|282938
+bd_m_5000_a	42053	Gonna|Vs2.5|252735	Busto|V-2.5|292b39	Busto|Cc|332721	Stivali|Cc1.8|2d1f19|+6d5e4d	Guanti|Cc|453526|3b2008	Corazza|M-1.7|71726f	Elmo|M-1.7|757673|2e1c1a	Bracciali|M-1.7|6e6f6c	Pantaloni|V-2.5|4b4745	Maniche|Cc|412b18	Pantaloni|Cc|34251b	Cintura|V-2.5|262736	Gorgiera|M-1.7|848784	Copricapo|V-2.3|102a3a|33393a|3f2c1b	Maglia di ferro|Mg2.7|313031	Maniche|V-2.5|282938
 bd_m_5000_mant_v2_a	-	Mantello|V-2.0|2b2825
-bd_m_5010_a	1776707	Gonna|V-|6b6259|+b9b2b0	Corazza|M-|a09c99	Busto|V-|4d3e3b|+85796d|+cbc3bf	Bracciali|M-|979390	Gambali|M-|a8a4a1	Maniche|V-|3f3b37	Stivali|C-|4a4644	Pantaloni|V-|737a7e|+261b15|+cbc2be	Gorgiera|M-|9d9997	Becco|P-|765640|+794f5e|+938b7e	Cintura|C-|bdb6b4	Guanti|M-|b2aeab	Guanti|C-|3f3b37	Elmo|M-|b0aca9
-bd_m_5010_wing_a	1795309	Artigli|M-|625e5d	Piumaggio|Vp|785535|+bea47e	Ali|Vp|563c29
-bd_m_5020_a	1797207	Busto|V-|3a3329|161514|+636339	Maniche|V-|373232|171515|4b321a|+746f6b	Gonna|V-|343334	Stivali|C-|2f2926|+8e6844	Guanti|C-|322c29	Corazza|M-|73675f|13160b	Bracciali|M-|7d7a7a	Gorgiera|M-|6f6762	Pantaloni|Cc|151413|1c1b1a	Copricapo|V-|312922|171615	Fodera del mantello|Cc|28211d|161514	Elmo|M-|7e7670	Scaglie|Mm|5b6434|15160d|+4d2a2c	Cappello|Cc|1d1c1a|151414
+bd_m_5010_a	59593	Gonna|V-|6b6259|+b9b2b0	Corazza|M-|a09c99	Busto|V-|4d3e3b|+85796d|+cbc3bf	Bracciali|M-|979390	Gambali|M-|a8a4a1	Maniche|V-|3f3b37	Stivali|C-|4a4644	Pantaloni|V-|737a7e|+261b15|+cbc2be	Gorgiera|M-|9d9997	Becco|P-|765640|+794f5e|+938b7e	Cintura|C-|bdb6b4	Guanti|M-|b2aeab	Guanti|C-|3f3b37	Elmo|M-|b0aca9
+bd_m_5010_wing_a	78195	Artigli|M-|625e5d	Piumaggio|Vp|785535|+bea47e	Ali|Vp|563c29
+bd_m_5020_a	80093	Busto|V-|3a3329|161514|+636339	Maniche|V-|373232|171515|4b321a|+746f6b	Gonna|V-|343334	Stivali|C-|2f2926|+8e6844	Guanti|C-|322c29	Corazza|M-|73675f|13160b	Bracciali|M-|7d7a7a	Gorgiera|M-|6f6762	Pantaloni|Cc|151413|1c1b1a	Copricapo|V-|312922|171615	Fodera del mantello|Cc|28211d|161514	Elmo|M-|7e7670	Scaglie|Mm|5b6434|15160d|+4d2a2c	Cappello|Cc|1d1c1a|151414
 bd_m_5020_face_a	-	Volto|P-|7c6050
-bd_m_5025_a	1815410	Busto|V-|3a3329	Maniche|V-|373232	Gonna|V-|14141a	Stivali|C-|2f2926	Guanti|C-|1e1b21	Corazza|M-|4f3930	Bracciali|M-|4a413d	Gorgiera|M-|554841	Pantaloni|Cc|30221c	Copricapo|V-|312922	Fodera del mantello|Cc|28211d	Elmo|M-|7e7670	Scaglie|Mm|585856	Cappello|Cc|1d1c1a
-bd_m_5025_metal_blood_a	1833661	Scaglie|Mm|8d8a89	Sangue|S-|7a3b3c
-bd_m_5030[_lower]_a	136736	Pantaloni|V-|d2cec6	Stivali|C-|242322	Gambali|M-|bab7b8
+bd_m_5025_a	98296	Busto|V-|3a3329	Maniche|V-|373232	Gonna|V-|14141a	Stivali|C-|2f2926	Guanti|C-|1e1b21	Corazza|M-|4f3930	Bracciali|M-|4a413d	Gorgiera|M-|554841	Pantaloni|Cc|30221c	Copricapo|V-|312922	Fodera del mantello|Cc|28211d	Elmo|M-|7e7670	Scaglie|Mm|585856	Cappello|Cc|1d1c1a
+bd_m_5025_metal_blood_a	116547	Scaglie|Mm|8d8a89	Sangue|S-|7a3b3c
+bd_m_5030[_lower]_a	117062	Pantaloni|V-|d2cec6	Stivali|C-|242322	Gambali|M-|bab7b8
 bd_m_5030[_mask]_a	-	Maschera|M-|838282
-bd_m_5030[_upper]_a	1834176	Busto|V-|181829|bdbbb1	Mantello|V-|222221	Colletto|V-|171728|bdbbb2	Corazza|M-|a39e93|604e16	Gonna|V-|191929	Maniche|V-|1b1b2c	Corazza|Mm|2c292b	Bracciali|M-|584e41	Guanti|C-|d9d6ca	Cintura|V-|191829	Gorgiera|M-|886841
+bd_m_5030[_upper]_a	124039	Busto|V-|181829|bdbbb1	Mantello|V-|222221	Colletto|V-|171728|bdbbb2	Corazza|M-|a39e93|604e16	Gonna|V-|191929	Maniche|V-|1b1b2c	Corazza|Mm|2c292b	Bracciali|M-|584e41	Guanti|C-|d9d6ca	Cintura|V-|191829	Gorgiera|M-|886841
 bd_m_5030_face[_face]_a	-	Volto|P-|b59987
-bd_m_5040_a	1849160	Busto|Vc|3f352c|150a05|191716|+030202	Ossa|A-1.6|605a52|151311	Pelliccia|V-|534c46	Maniche|Vc|2d2721|19160f|+000000	Pantaloni|Vc|342e27|141313|+000000	Gonna|V-2.0|24231e|1a1a13	Guanti|Cc|2f2113	Stivali|Cc1.7|2b1d0f|474236|1b1207|+655d52|+aeb0ac	Bracciali|M-2.0|58554c	Corazza|M-2.0|504d4a|19120f	Colletto|Vc|170b06|281b15
+bd_m_5040_a	139023	Busto|Vc|3f352c|150a05|191716|+030202	Ossa|A-1.6|605a52|151311	Pelliccia|V-|534c46	Maniche|Vc|2d2721|19160f|+000000	Pantaloni|Vc|342e27|141313|+000000	Gonna|V-2.0|24231e|1a1a13	Guanti|Cc|2f2113	Stivali|Cc1.7|2b1d0f|474236|1b1207|+655d52|+aeb0ac	Bracciali|M-2.0|58554c	Corazza|M-2.0|504d4a|19120f	Colletto|Vc|170b06|281b15
 bd_m_5040_color_a	-	Capelli|H-|7b7b77
-bd_m_5040_skin_a	172103	Volto|P-|4b3f39	Gambe nude|P-|4d423a	Braccia nude|P-|4b4039
-bd_m_5050[_cloak]_a	175606	Mantello|V-|9fb0c1	Velo|V-|e0eefa	Fiori|A-|fcfaf1|364692|+3f4580
+bd_m_5040_skin_a	152258	Volto|P-|4b3f39	Gambe nude|P-|4d423a	Braccia nude|P-|4b4039
+bd_m_5050[_cloak]_a	155761	Mantello|V-|9fb0c1	Velo|V-|e0eefa	Fiori|A-|fcfaf1|364692|+3f4580
 bd_m_5050[_dress]_a	-	Veste|V-|ced0d6|+868488
 bd_m_5050[_fur]_a	-	Sopracciglia e ciglia|H-|363b49|101216
 bd_m_5050[_pattern]_a	-	Decorazioni|V-|898998|+fcf2d3
-bd_m_5050_a	181446	Volto|P-|c5aeaf	Piedi|P-|c7aba4	Pelle|P-|d3b6b2	Braccia nude|P-|d5bcb6	Mani|P-|d5b2ae	Gambe nude|P-|ceaba4
-bd_m_5050_bone_a	190373	Dettagli del volto|P-|585149	Ossa|A-|4f4b46
-bd_m_5060[5060]_a	192265	Pelle|P-|282223	Gambe nude|P-|2c2425	Piedi|P-|302628	Mani|P-|312829	Volto|P-|282425
+bd_m_5050_a	161601	Volto|P-|c5aeaf	Piedi|P-|c7aba4	Pelle|P-|d3b6b2	Braccia nude|P-|d5bcb6	Mani|P-|d5b2ae	Gambe nude|P-|ceaba4
+bd_m_5050_bone_a	170528	Dettagli del volto|P-|585149	Ossa|A-|4f4b46
+bd_m_5060[5060]_a	172420	Pelle|P-|282223	Gambe nude|P-|2c2425	Piedi|P-|302628	Mani|P-|312829	Volto|P-|282425
 bd_m_5060_fabric[clothes]_a	-	Veste|V-|352531|1a181a|+827a7e
-bd_m_5060_fabric[others]_a	1862395	Sopragonna|Vs|272625|1a1918|131212	Fascia|Vs|242522|151514	Sandali|C-|504234
+bd_m_5060_fabric[others]_a	178989	Sopragonna|Vs|272625|1a1918|131212	Fascia|Vs|242522|151514	Sandali|C-|504234
 bd_m_5060_face[5060_face]_a	-	Volto|P-|2b2929|1b1819
-bd_m_5070[5070_body]_a	207008	Corazza|M-2.0|71573f	Busto|Vs|46413f	Bracciali|M-2.0|826448	Cintura|Vs|484442	Gorgiera|M-2.0|785d40	Maniche|Vs|272927	Gambali|M-2.0|735940	Elmo|M-2.0|755a3e
+bd_m_5070[5070_body]_a	185126	Corazza|M-2.0|71573f	Busto|Vs|46413f	Bracciali|M-2.0|826448	Cintura|Vs|484442	Gorgiera|M-2.0|785d40	Maniche|Vs|272927	Gambali|M-2.0|735940	Elmo|M-2.0|755a3e
 bd_m_5070[5070_face]_a	-	Volto|P-|7f6352
-bd_m_5070[5070_others]_a	214240	Gambali|M-2.0|705a49	Stivali|M-2.0|695545	Pantaloni|V-2.0|272826	Elmo|M-2.0|7c644e	Bracciali|M-2.0|88694f	Guanti|C-2.0|3a3025	Guanti|M-2.0|8b6b4f
+bd_m_5070[5070_others]_a	192358	Gambali|M-2.0|705a49	Stivali|M-2.0|695545	Pantaloni|V-2.0|272826	Elmo|M-2.0|7c644e	Bracciali|M-2.0|88694f	Guanti|C-2.0|3a3025	Guanti|M-2.0|8b6b4f
 bd_m_5080[_body]_a	-	Volto|P-|77696a
-bd_m_5080[_farbric]_a	1868532	Gonna|Vs2.0|252625	Busto|Vs2.0|252725|101014	Maniche|Vs2.0|252625|6b2a21	Veste|V-|0d0e15|535e66|693027	Cappotto|Vs2.0|747b7d
-bd_m_5080[_leather]_a	234911	Busto|Cc|190f0b|+3f1110|+541e1d	Stivali|Cc|453b3a|191613	Cintura|Cc|412f23	Guanti|Cc|55493f	Maniche|Cc|554747	Colletto|Cc|471616	Cappello|Cc|3f0f0f
-bd_m_5080[_metal]_a	249748	Corazza|Mm1.7|767272	Bracciali|Mm1.7|636061	Gorgiera|Mm1.7|726c6c
+bd_m_5080[_farbric]_a	199500	Gonna|Vs2.0|252625	Busto|Vs2.0|252725|101014	Maniche|Vs2.0|252625|6b2a21	Veste|V-|0d0e15|535e66|693027	Cappotto|Vs2.0|747b7d
+bd_m_5080[_leather]_a	214127	Busto|Cc|190f0b|+3f1110|+541e1d	Stivali|Cc|453b3a|191613	Cintura|Cc|412f23	Guanti|Cc|55493f	Maniche|Cc|554747	Colletto|Cc|471616	Cappello|Cc|3f0f0f
+bd_m_5080[_metal]_a	228964	Corazza|Mm1.7|767272	Bracciali|Mm1.7|636061	Gorgiera|Mm1.7|726c6c
 bd_m_5080[_pattern]_a	-	Ricami|A-2.0|732f24|9c9b9c
 bd_m_5090[_face]_a	-	Volto|P-|e4d4d6|3f2d19
-bd_m_5090[_innder]_a	1883159	Sottoveste|V-|b5b4b5	Cuffia|V-|c5c5c5
-bd_m_5090[_leather]_a	1886344	Busto|Vc|141419|232124	Gonna|Vc|151419|232224	Stivali|Cc|19181c	Maniche|Vc|141419|252325	Velo|Vc|151419|272428	Guanti|Cc|161619|1e1d20
+bd_m_5090[_innder]_a	239370	Sottoveste|V-|b5b4b5	Cuffia|V-|c5c5c5
+bd_m_5090[_leather]_a	242555	Busto|Vc|141419|232124	Gonna|Vc|151419|232224	Stivali|Cc|19181c	Maniche|Vc|141419|252325	Velo|Vc|151419|272428	Guanti|Cc|161619|1e1d20
 bd_m_5090[_pattern]_a	-	Ricami|A-|bcbcbc
 bd_m_5090_tranceeye[_tranceeye]_a	-	Occhi|P-|d5d5d4|a579ef|d2e878
 bd_m_5100[5100_cape]_a	-	Mantello|V-|433a2e|1a1612|+c4a258
-bd_m_5100[5100_helm]_a	1891527	Elmo|M-|9c743b	Cinghie|C-|34201a
-bd_m_5100_base[5100]_a	272743	Gonna|Vs|313038|403421|181213|+3f3113	Busto|V-|383c4b	Busto|Cc|332721	Stivali|Cc|2d211b|+706150	Guanti|Cc|463626|3b2008	Corazza|M-|68572f	Bracciali|M-|a89766|+5d4e30	Pantaloni|V-|4b4846	Maniche|Cc|422c1a|+847056	Pantaloni|Cc|35271d	Maniche|Vs|373b4c	Cintura|V-|333642	Maniche|V-|333333	Gorgiera|M-|6b592e
-bd_m_5110[_fabric]_a	1894031	Mantellina|Vs|a5997f|+694933	Sciarpa|Vs|a89e88	Maniche|Vs|a29477	Maglia di ferro|Mg|eacc84
-bd_m_5110_base_a	294641	Corazza|M-|94896e	Gonna|V-|473d38|+a1967f	Busto|V-|443731|+a79e8b	Bracciali|M-|91866c	Gambali|M-|968a6f	Maniche|V-|716b67	Stivali|C-|3e3730|101010	Pantaloni|V-|302d2f|1c1816	Scarsella|M-|957d52	Copricapo|V-|827c77|b3593a	Cintura|C-|a79e8a	Gorgiera|M-|90846b	Guanti|M-|9d9173	Guanti|C-|746d67
+bd_m_5100[5100_helm]_a	247738	Elmo|M-|9c743b	Cinghie|C-|34201a
+bd_m_5100_base[5100]_a	250242	Gonna|Vs|313038|403421|181213|+3f3113	Busto|V-|383c4b	Busto|Cc|332721	Stivali|Cc|2d211b|+706150	Guanti|Cc|463626|3b2008	Corazza|M-|68572f	Bracciali|M-|a89766|+5d4e30	Pantaloni|V-|4b4846	Maniche|Cc|422c1a|+847056	Pantaloni|Cc|35271d	Maniche|Vs|373b4c	Cintura|V-|333642	Maniche|V-|333333	Gorgiera|M-|6b592e
+bd_m_5110[_fabric]_a	267734	Mantellina|Vs|a5997f|+694933	Sciarpa|Vs|a89e88	Maniche|Vs|a29477	Maglia di ferro|Mg|eacc84
+bd_m_5110_base_a	270688	Corazza|M-|94896e	Gonna|V-|473d38|+a1967f	Busto|V-|443731|+a79e8b	Bracciali|M-|91866c	Gambali|M-|968a6f	Maniche|V-|716b67	Stivali|C-|3e3730|101010	Pantaloni|V-|302d2f|1c1816	Scarsella|M-|957d52	Copricapo|V-|827c77|b3593a	Cintura|C-|a79e8a	Gorgiera|M-|90846b	Guanti|M-|9d9173	Guanti|C-|746d67
 bd_m_5110_wing_a	-	Artigli|M-|625e5d
-bd_m_5120_a	1896985	Maniche|V-|3c3526|151414	Gonna|V-|3e3836	Busto|V-|322a22|161514	Stivali|C-|2d2a23|+8f6842	Guanti|C-|332e1f	Scaglie|M-|776610|6e5842|12160b|+2c1729	Bracciali|M-|6c5840	Pantaloni|Cc|151413|1c1b1a	Copricapo|V-|302922	Gorgiera|M-|705b42
+bd_m_5120_a	289173	Maniche|V-|3c3526|151414	Gonna|V-|3e3836	Busto|V-|322a22|161514	Stivali|C-|2d2a23|+8f6842	Guanti|C-|332e1f	Scaglie|M-|776610|6e5842|12160b|+2c1729	Bracciali|M-|6c5840	Pantaloni|Cc|151413|1c1b1a	Copricapo|V-|302922	Gorgiera|M-|705b42
 bd_m_5120_face_a	-	Volto|P-|7c6050
 bd_m_5120_legend[cape]_a	-	Mantello|V-|4a401d
-bd_m_5120_legend[hat]_a	329013	Copricapo|V-2.0|483919	Elmo|Mg|737373	Piume|A-2.0|4b3f21|15120a
+bd_m_5120_legend[hat]_a	305060	Copricapo|V-2.0|483919	Elmo|Mg|737373	Piume|A-2.0|4b3f21|15120a
 bd_m_5130[_face]_a	-	Volto|P-|b59987
-bd_m_5130[_legend]_a	1912872	Mantellina|V-|3d3528|+958864	Copricapo|V-|3c3322	Corazza|M-|827659	Mantello|V-|3a3225|+8d8365	Colletto|V-|433b2f|+9a8c68	Piume|A-|826b43|18130b
-bd_m_5130[_lower]_a	346951	Pantaloni|V-|d2cec6	Stivali|C-|272016	Busto|V-|24201f|+adaba5	Gambali|M-|a9a49d	Corazza|M-|a7a7a5	Cintura|C-|2b2423
+bd_m_5130[_legend]_a	308329	Mantellina|V-|3d3528|+958864	Copricapo|V-|3c3322	Corazza|M-|827659	Mantello|V-|3a3225|+8d8365	Colletto|V-|433b2f|+9a8c68	Piume|A-|826b43|18130b
+bd_m_5130[_lower]_a	322815	Pantaloni|V-|d2cec6	Stivali|C-|272016	Busto|V-|24201f|+adaba5	Gambali|M-|a9a49d	Corazza|M-|a7a7a5	Cintura|C-|2b2423
 bd_m_5130[_mask]_a	-	Maschera|M-|838282
-bd_m_5130]_upper]_a	359142	Busto|V-|241c14|+e4d9be	Colletto|V-|c3bca5	Gonna|V-|261f15	Maniche|V-|272118	Corazza|M-|634d0b|948b75|+a9a088	Bracciali|M-|5b5038	Guanti|C-|d9d6c9	Gorgiera|M-|886938	Cintura|C-|261f16
-bd_m_5140_a	1927358	Busto|Vc|46382b|160a05|+060402	Pelliccia|V-|575046|+937747	Maniche|Vc|2f2821|19160e|+000000	Pantaloni|Vc|342e27|141313|+000000	Gonna|V-2.0|24231e|1a1a13	Ossa|A-|35332e|151311|+040203	Guanti|Cc|2f2113	Stivali|Cc1.6|2b1d0f|474236|1b1207|+655d52|+aeb0ac	Bracciali|M-2.0|58554c	Corazza|M-2.0|524f4a|19120f	Colletto|Vc|170b06|281b15
+bd_m_5130]_upper]_a	335006	Busto|V-|241c14|+e4d9be	Colletto|V-|c3bca5	Gonna|V-|261f15	Maniche|V-|272118	Corazza|M-|634d0b|948b75|+a9a088	Bracciali|M-|5b5038	Guanti|C-|d9d6c9	Gorgiera|M-|886938	Cintura|C-|261f16
+bd_m_5140_a	345928	Busto|Vc|46382b|160a05|+060402	Pelliccia|V-|575046|+937747	Maniche|Vc|2f2821|19160e|+000000	Pantaloni|Vc|342e27|141313|+000000	Gonna|V-2.0|24231e|1a1a13	Ossa|A-|35332e|151311|+040203	Guanti|Cc|2f2113	Stivali|Cc1.6|2b1d0f|474236|1b1207|+655d52|+aeb0ac	Bracciali|M-2.0|58554c	Corazza|M-2.0|524f4a|19120f	Colletto|Vc|170b06|281b15
 bd_m_5140_color_a	-	Capelli|H-|6a6b67
 bd_m_5140_hair_a	-	Capelli|H-|5d5c5a|161515
 bd_m_5140_legend[helm]_a	-	Elmo|M-|615137
 bd_m_5140_necklace[legend]_a	-	Collana|A-|8d7457
-bd_m_5140_skin_a	172103	Volto|P-|4b3f39	Gambe nude|P-|4d423a	Braccia nude|P-|4b4039
-bd_m_5150[cloak]_a	383473	Mantello|V-|9e9c97|+af9566	Velo|V-|bdbdb8
+bd_m_5140_skin_a	152258	Volto|P-|4b3f39	Gambe nude|P-|4d423a	Braccia nude|P-|4b4039
+bd_m_5150[cloak]_a	359106	Mantello|V-|9e9c97|+af9566	Velo|V-|bdbdb8
 bd_m_5150[dress]_a	-	Veste|V-|cac7c5
 bd_m_5150[fur]_a	-	Sopracciglia e ciglia|H-|4c4c4c
-bd_m_5150[legend]_a	1940536	Velo|V-2.3|989594	Diadema|M-|dccead
+bd_m_5150[legend]_a	361946	Velo|V-2.3|989594	Diadema|M-|dccead
 bd_m_5150[pattern]_a	-	Decorazioni|V-|fcf7e8|+b7ae9f
-bd_m_5150_a	392024	Volto|P-|c9b2a7	Piedi|P-|c7aba3	Pelle|P-|d3b6b2	Braccia nude|P-|d5bcb6	Mani|P-|d5b2ae	Gambe nude|P-|ceaba4
-bd_m_5150_bone_a	190373	Dettagli del volto|P-|6b6259	Ossa|A-|4f4b46
-bd_m_5160[5060]_a	400561	Pelle|P-|282223	Gambe nude|P-|2c2425	Piedi|P-|302628	Mani|P-|312829	Volto|P-|282425
-bd_m_5160[cape]_a	1943829	Mantello|V-|352b21|+90805e	Frange|Vp|d7cfb8
-bd_m_5160[robe]_a	408410	Veste|V-|4b3523|+988255	Busto|Vs|4f3825	Maniche|Vs|553e28|+9c855d	Cintura|Vs|503825
+bd_m_5150_a	365239	Volto|P-|c9b2a7	Piedi|P-|c7aba3	Pelle|P-|d3b6b2	Braccia nude|P-|d5bcb6	Mani|P-|d5b2ae	Gambe nude|P-|ceaba4
+bd_m_5150_bone_a	170528	Dettagli del volto|P-|6b6259	Ossa|A-|4f4b46
+bd_m_5160[5060]_a	373776	Pelle|P-|282223	Gambe nude|P-|2c2425	Piedi|P-|302628	Mani|P-|312829	Volto|P-|282425
+bd_m_5160[cape]_a	380435	Mantello|V-|352b21|+90805e	Frange|Vp|d7cfb8
+bd_m_5160[robe]_a	381625	Veste|V-|4b3523|+988255	Busto|Vs|4f3825	Maniche|Vs|553e28|+9c855d	Cintura|Vs|503825
 bd_m_5160_face[5060_face]_a	-	Volto|P-|2b2929|1b1819
-bd_m_5170[body]_a	412927	Corazza|M-1.7|856e44	Busto|Vs|8c6a3d|343531	Maniche|Vs|916d3e|272927	Bracciali|M-1.7|917748	Cintura|Vs|95713f	Gorgiera|M-1.7|8f7646	Gambali|M-1.7|7e6b4a	Elmo|M-1.7|8a7245
+bd_m_5170[body]_a	386142	Corazza|M-1.7|856e44	Busto|Vs|8c6a3d|343531	Maniche|Vs|916d3e|272927	Bracciali|M-1.7|917748	Cintura|Vs|95713f	Gorgiera|M-1.7|8f7646	Gambali|M-1.7|7e6b4a	Elmo|M-1.7|8a7245
 bd_m_5170[cape]_a	-	Mantello|V-|a47e49|4c4c4c
 bd_m_5170[face]_a	-	Volto|P-|7f6352
-bd_m_5170[other]_a	420309	Elmo|M-1.7|938156	Gambali|M-1.7|7b6a45	Stivali|M-1.7|766542	Pantaloni|V-1.7|272826	Bracciali|M-1.7|998251	Guanti|C-1.7|3a3025	Guanti|M-1.7|9b8350
+bd_m_5170[other]_a	393524	Elmo|M-1.7|938156	Gambali|M-1.7|7b6a45	Stivali|M-1.7|766542	Pantaloni|V-1.7|272826	Bracciali|M-1.7|998251	Guanti|C-1.7|3a3025	Guanti|M-1.7|9b8350
 bd_m_5180[_body]_a	-	Volto|P-|7a7070
-bd_m_5180[_farbric]_a	1945019	Gonna|Vs3.0|252726|6b4e28	Busto|Vs3.0|262726|8a6d36	Maniche|Vs3.0|252625|98793c	Veste|V-3.0|1e1f26|9f803f|6b2a20
-bd_m_5180[_leather]_a	436591	Stivali|Cc1.6|2d2525|191610	Cintura|Cc1.6|4e2413	Guanti|Cc|46331c	Busto|Cc1.6|5a2616	Maniche|Cc1.6|3c2510
-bd_m_5180[_metal]_a	444234	Corazza|Mm2.0|5c492f	Bracciali|Mm2.0|645033
+bd_m_5180[_farbric]_a	400657	Gonna|Vs3.0|252726|6b4e28	Busto|Vs3.0|262726|8a6d36	Maniche|Vs3.0|252625|98793c	Veste|V-3.0|1e1f26|9f803f|6b2a20
+bd_m_5180[_leather]_a	409806	Stivali|Cc1.6|2d2525|191610	Cintura|Cc1.6|4e2413	Guanti|Cc|46331c	Busto|Cc1.6|5a2616	Maniche|Cc1.6|3c2510
+bd_m_5180[_metal]_a	417449	Corazza|Mm2.0|5c492f	Bracciali|Mm2.0|645033
 bd_m_5180[_pattern]_a	-	Decorazioni|V-|732f24
-bd_m_5180_legend[legend]_a	1954168	Maniche|V-|9a753c	Scialle|V-|342f29	Elmo|M-2.0|b18644	Busto|V-2.3|6f2a2b|+c69c55|+886147	Colletto|V-2.5|987e5e	Corazza|M-2.0|7d7d80|+ded1c1
-bd_m_5190[_body]_a	458062	Gambe nude|P-|ded0c5	Pelle|P-|daccc0	Piedi|P-|dccdc3
-bd_m_5190[_cloak]_a	463182	Mantello|V-|e1dbc5	Velo|V-20.0|171717|181818
-bd_m_5190[_inner]_a	465065	Gonna|Vs|e9e8e9	Busto|Vs|e7e7e5|+989175|+fbf2a3	Decorazioni|V-|e8dda3|+8b8985	Cappuccio|V-|e7e8e9	Grembiule|V-|9f997d|+f8eea2	Guanti|Vs|e8e8e6|+fffecd	Copricapo|Vs|eaeaea	Maniche|Vs|ffffcb	Cintura|Vs|dedede
-bd_m_5190[_pattern]_a	484657	Elmo|Mm2.0|f1dd93	Corazza|Mm2.0|f5e198	Gorgiera|Mm2.0|dcc86f
+bd_m_5180_legend[legend]_a	427141	Maniche|V-|9a753c	Scialle|V-|342f29	Elmo|M-2.0|b18644	Busto|V-2.3|6f2a2b|+c69c55|+886147	Colletto|V-2.5|987e5e	Corazza|M-2.0|7d7d80|+ded1c1
+bd_m_5190[_body]_a	431079	Gambe nude|P-|ded0c5	Pelle|P-|daccc0	Piedi|P-|dccdc3
+bd_m_5190[_cloak]_a	436199	Mantello|V-|e1dbc5	Velo|V-20.0|171717|181818
+bd_m_5190[_inner]_a	438082	Gonna|Vs|e9e8e9	Busto|Vs|e7e7e5|+989175|+fbf2a3	Decorazioni|V-|e8dda3|+8b8985	Cappuccio|V-|e7e8e9	Grembiule|V-|9f997d|+f8eea2	Guanti|Vs|e8e8e6|+fffecd	Copricapo|Vs|eaeaea	Maniche|Vs|ffffcb	Cintura|Vs|dedede
+bd_m_5190[_pattern]_a	457674	Elmo|Mm2.0|f1dd93	Corazza|Mm2.0|f5e198	Gorgiera|Mm2.0|dcc86f
 bd_m_5190_hd[_face]_a	-	Volto|P-|efe2e2|3f2d19
 bd_m_5190_rope_a	-	Corde|A-2.0|aaa9aa
 bd_m_5190_tranceeye[_tranceeye]_a	-	Occhi|P-|d5d5d4|a579ef|d2e878
-bd_m_5200_a	487536	Gonna|Vs|28292d|161719	Busto|V-|22242b|151619|+191237|+1a103f	Busto|Cc|2c2623	Stivali|Cc|30271f	Guanti|Cc|3b3129	Corazza|M-|56565f	Maniche|Cc|2a292a|151519|+19172d	Bracciali|M-|56555e	Pantaloni|V-|4b4846	Pantaloni|Cc|25201d	Cintura|V-|1b1c20|151519|+19132d	Gorgiera|M-|63636f	Colletto|V-|373a3a|+112b3b|3e2d1c
+bd_m_5200_a	460553	Gonna|Vs|28292d|161719	Busto|V-|22242b|151619|+191237|+1a103f	Busto|Cc|2c2623	Stivali|Cc|30271f	Guanti|Cc|3b3129	Corazza|M-|56565f	Maniche|Cc|2a292a|151519|+19172d	Bracciali|M-|56555e	Pantaloni|V-|4b4846	Pantaloni|Cc|25201d	Cintura|V-|1b1c20|151519|+19132d	Gorgiera|M-|63636f	Colletto|V-|373a3a|+112b3b|3e2d1c
 bd_m_5200_darkness[_cloak]_a	-	Mantello|V-3.0|0c0b17|+161623
-bd_m_5200_darkness[_helm]_a	1958106	Elmo|M-2.5|55545e	Fodera|V-2.5|101016|+161925
-bd_m_5210_base_a	1960361	Gonna|V-1.7|242327	Corazza|M-1.7|525258	Busto|V-1.7|25232d	Bracciali|M-1.7|5c606a	Gambali|M-1.7|59585f	Stivali|C-1.7|2e2c2a|362715|101010	Pantaloni|V-1.7|34323f|181719	Maniche|V-1.8|2e2e2c|181718	Cintura|V-1.7|1f1e29	Gorgiera|M-1.7|545359	Guanti|M-1.7|3d4151
-bd_m_5210_darkness_a	1977889	Mantello|V-|424648|141516	Sciarpa|V-|414547|141517	Maniche|V-|26262b|171719	Abito|V-|24252c|161719	Copricapo|V-1.7|2d2939|+813b3a|111115	Gambali|M-2.0|727279	Stivali|M-2.0|737279
+bd_m_5200_darkness[_helm]_a	478432	Elmo|M-2.5|55545e	Fodera|V-2.5|101016|+161925
+bd_m_5210_base_a	480687	Gonna|V-1.7|242327	Corazza|M-1.7|525258	Busto|V-1.7|25232d	Bracciali|M-1.7|5c606a	Gambali|M-1.7|59585f	Stivali|C-1.7|2e2c2a|362715|101010	Pantaloni|V-1.7|34323f|181719	Maniche|V-1.8|2e2e2c|181718	Cintura|V-1.7|1f1e29	Gorgiera|M-1.7|545359	Guanti|M-1.7|3d4151
+bd_m_5210_darkness_a	498215	Mantello|V-|424648|141516	Sciarpa|V-|414547|141517	Maniche|V-|26262b|171719	Abito|V-|24252c|161719	Copricapo|V-1.7|2d2939|+813b3a|111115	Gambali|M-2.0|727279	Stivali|M-2.0|737279
 bd_m_5210_wing_a	-	Ali|Vp1.7|625e5d
-bd_m_5220_a	528447	Gonna|Vs2.0|161616|1d1c1d	Maniche|Cc2.7|181617|161516	Stivali|Cc3.0|131313|201f1e|301a10	Busto|Vs2.0|161516|161616	Busto|Cc3.0|201714|151313|+010000	Guanti|Cc3.0|140f0d|241916	Corazza|Mm2.1|43403f|221510	Bracciali|Mm2.1|6b6665	Corazza|Mg|828282	Pantaloni|Vs3.0|343233|463522|150b00|+080300	Copricapo|Vs2.0|302923	Gambali|Mg|7f7f7f	Gorgiera|Mm2.1|535051
-bd_m_5220_darkness_a	1983393	Cappuccio|V-|2c2a2b|181716	Soprabito|V-|242326|141415	Copricapo|Vs|423f44|181717|+0b0a08	Colletto|Vs|645e66|1a1816|+141311	Elmo|Mm3.0|636160
+bd_m_5220_a	503719	Gonna|Vs2.0|161616|1d1c1d	Maniche|Cc2.7|181617|161516	Stivali|Cc3.0|131313|201f1e|301a10	Busto|Vs2.0|161516|161616	Busto|Cc3.0|201714|151313|+010000	Guanti|Cc3.0|140f0d|241916	Corazza|Mm2.1|43403f|221510	Bracciali|Mm2.1|6b6665	Corazza|Mg|828282	Pantaloni|Vs3.0|343233|463522|150b00|+080300	Copricapo|Vs2.0|302923	Gambali|Mg|7f7f7f	Gorgiera|Mm2.1|535051
+bd_m_5220_darkness_a	521175	Cappuccio|V-|2c2a2b|181716	Soprabito|V-|242326|141415	Copricapo|Vs|423f44|181717|+0b0a08	Colletto|Vs|645e66|1a1816|+141311	Elmo|Mm3.0|636160
 bd_m_5220_face_a	-	Volto|P-|7c6050
-bd_m_5230[_lower]_a	554674	Pantaloni|V-|25283a	Stivali|C-|242322|191919	Gambali|M-|a7a7a7
+bd_m_5230[_lower]_a	528806	Pantaloni|V-|25283a	Stivali|C-|242322|191919	Gambali|M-|a7a7a7
 bd_m_5230[_mask]_a	-	Maschera|M-|c5c5c0
-bd_m_5230[_upper]_a	561993	Mantello|V-|20242f|+74726d	Busto|V-|191929|8c8983|+f0eee5	Pantaloni|V-|19192a	Corazza|Mm|504d47|604e16	Colletto|V-|bdbdb2	Maniche|V-|1b1b2c	Bracciali|Mm|584e41	Guanti|V-|1d2231	Gorgiera|Mm|8c7860	Cintura|V-|171729
-bd_m_5230_[darkness]_a	572195	Gonna|V-|1a2245	Pantaloni|V-|16161b|+1e1f2c	Maniche|V-|212230	Colletto|V-|1f202e
+bd_m_5230[_upper]_a	536125	Mantello|V-|20242f|+74726d	Busto|V-|191929|8c8983|+f0eee5	Pantaloni|V-|19192a	Corazza|Mm|504d47|604e16	Colletto|V-|bdbdb2	Maniche|V-|1b1b2c	Bracciali|Mm|584e41	Guanti|V-|1d2231	Gorgiera|Mm|8c7860	Cintura|V-|171729
+bd_m_5230_[darkness]_a	546327	Gonna|V-|1a2245	Pantaloni|V-|16161b|+1e1f2c	Maniche|V-|212230	Colletto|V-|1f202e
 bd_m_5230_face[_face]_a	-	Volto|P-|b59987
 bd_m_5240[bone]_a	-	Ossa|A-|6a6766
 bd_m_5240[hair]_a	-	Capelli|H-|232b36|0e1116
-bd_m_5240_a	1991024	Busto|Vc|383138|+15121f|+0a0915|+040108	Pelliccia|V-|403d4a	Maniche|Vc|242129|15131c|0e0c14	Pantaloni|Vc|2d292d|0e0c12|15131a|+000005	Ossa|A-|312d39|050313|12101e|+00000b	Gonna|V-|171727|+0d0d1c	Guanti|Cc|1e171a|100d10	Stivali|Cc|363538|130d11|1d1719|+060106|+eae9f4	Bracciali|M-|4f4b52	Corazza|M-|47444f|+140c18	Colletto|Vc|11030f|+291a24|+1a0b17
+bd_m_5240_a	550541	Busto|Vc|383138|+15121f|+0a0915|+040108	Pelliccia|V-|403d4a	Maniche|Vc|242129|15131c|0e0c14	Pantaloni|Vc|2d292d|0e0c12|15131a|+000005	Ossa|A-|312d39|050313|12101e|+00000b	Gonna|V-|171727|+0d0d1c	Guanti|Cc|1e171a|100d10	Stivali|Cc|363538|130d11|1d1719|+060106|+eae9f4	Bracciali|M-|4f4b52	Corazza|M-|47444f|+140c18	Colletto|Vc|11030f|+291a24|+1a0b17
 bd_m_5240_color_a	-	Capelli|H-|474c55
-bd_m_5240_skin_a	172103	Volto|P-|100e10|231015	Gambe nude|P-|131010|191615	Braccia nude|P-|131010|191615
+bd_m_5240_skin_a	152258	Volto|P-|100e10|231015	Gambe nude|P-|131010|191615	Braccia nude|P-|131010|191615
 bd_m_5250[_cloak]_a	-	Mantello|V-|66605a|+cbb693
 bd_m_5250[_fur]_a	-	Sopracciglia e ciglia|H-|4c4c4c
-bd_m_5250_a	589932	Volto|P-|c5aeaf	Piedi|P-|c7aba4	Mani|P-|d5b5b1	Gambe nude|P-|ceaba4
-bd_m_5250_bone_a	190373	Dettagli del volto|P-|585149	Ossa|A-|4f4b46
-bd_m_5250_darkness[01]_a	597839	Pantaloni|V-1.7|1d1b1f	Gonna|V-1.7|1b1a1b	Busto|V-1.7|1b1a1b	Copricapo|V-1.7|1c1c1c
-bd_m_5250_darkness[dress]_a	603883	Veste|V-1.7|191a1a	Maniche|V-1.7|1d1d1d
+bd_m_5250_a	563893	Volto|P-|c5aeaf	Piedi|P-|c7aba4	Mani|P-|d5b5b1	Gambe nude|P-|ceaba4
+bd_m_5250_bone_a	170528	Dettagli del volto|P-|585149	Ossa|A-|4f4b46
+bd_m_5250_darkness[01]_a	571800	Pantaloni|V-1.7|1d1b1f	Gonna|V-1.7|1b1a1b	Busto|V-1.7|1b1a1b	Copricapo|V-1.7|1c1c1c
+bd_m_5250_darkness[dress]_a	577844	Veste|V-1.7|191a1a	Maniche|V-1.7|1d1d1d
 bd_m_5250_darkness[veil]_a	-	Velo|V-|3c3a42
-bd_m_5260[5260]_a	604698	Pelle|P-|272223	Gambe nude|P-|2c2425	Piedi|P-|302628	Mani|P-|312829	Volto|P-|282425
-bd_m_5260[clothes]_a	611141	Veste|V-|262e3e|101219	Maglia di ferro|Mg2.5|c3c6d7|19191b
+bd_m_5260[5260]_a	578659	Pelle|P-|272223	Gambe nude|P-|2c2425	Piedi|P-|302628	Mani|P-|312829	Volto|P-|282425
+bd_m_5260[clothes]_a	585102	Veste|V-|262e3e|101219	Maglia di ferro|Mg2.5|c3c6d7|19191b
 bd_m_5260[clothes]_em	-	Rune del cappello|R-|5f9fc4
-bd_m_5260[others]_a	2004376	Scialle|V-|4a5f70	Stivali|C-|1a1e22|131619	Stivali|M-|a0a4ad	Cintura|V-|0d1426	Cintura|M-|a4a6b4|141516	Corazza|M-|adb4c6
+bd_m_5260[others]_a	587225	Scialle|V-|4a5f70	Stivali|C-|1a1e22|131619	Stivali|M-|a0a4ad	Cintura|V-|0d1426	Cintura|M-|a4a6b4|141516	Corazza|M-|adb4c6
 bd_m_5260_face[5260_face]_a	-	Volto|P-|2b2929|1b1819
-bd_m_5270[body]_a	616461	Corazza|M-|645a65	Busto|Vs|424147	Bracciali|M-|736774	Gorgiera|M-|695d64	Maniche|Vs|242334	Elmo|M-|60555c
-bd_m_5270[darkness]_a	623885	Gonna|Vs|323237|171418	Busto|Vs|39393e|171418	Cintura|Vs|444549
-bd_m_5270[other]_a	2007573	Gambali|M-|605967	Stivali|M-|5c5664	Pantaloni|V-|252435|+707078	Maschera|M-|625c62	Bracciali|M-|6f6573	Guanti|V-|2f2a39	Elmo|M-|93868a	Guanti|M-|726673
+bd_m_5270[body]_a	590422	Corazza|M-|645a65	Busto|Vs|424147	Bracciali|M-|736774	Gorgiera|M-|695d64	Maniche|Vs|242334	Elmo|M-|60555c
+bd_m_5270[darkness]_a	597846	Gonna|Vs|323237|171418	Busto|Vs|39393e|171418	Cintura|Vs|444549
+bd_m_5270[other]_a	603947	Gambali|M-|605967	Stivali|M-|5c5664	Pantaloni|V-|252435|+707078	Maschera|M-|625c62	Bracciali|M-|6f6573	Guanti|V-|2f2a39	Elmo|M-|93868a	Guanti|M-|726673
 bd_m_5270_color_a	-	Capelli|H-|383a46
-bd_m_5280[_body]_a	641106	Pelle|P-|525258	Piedi|P-|58575e	Mani|P-|56575d	Volto|P-|525157
-bd_m_5280[_farbric]_a	647963	Abito|Vs|292e38|131419	Veste|V-|101112|161a1e	Maniche|Vs|303541|111113	Busto|Vs|373e4d	Cintura|Vs|1f242d|141412	Colletto|Vs|333848
+bd_m_5280[_body]_a	615067	Pelle|P-|525258	Piedi|P-|58575e	Mani|P-|56575d	Volto|P-|525157
+bd_m_5280[_farbric]_a	621924	Abito|Vs|292e38|131419	Veste|V-|101112|161a1e	Maniche|Vs|303541|111113	Busto|Vs|373e4d	Cintura|Vs|1f242d|141412	Colletto|Vs|333848
 bd_m_5280[_ito2]_a	-	Corde|A-2.0|999999|131313
 bd_m_5280[_ito3]_a	-	Corde|A-2.0|ababab|151515|+525252
 bd_m_5280[_ito]_a	-	Corde|A-2.0|d5d6d5
-bd_m_5280[_metal]_a	653602	Elmo|Mm|a1a1a1	Corazza|Mm|aaaaaa|161410
-bd_m_5290[_acc]_a	658695	Corazza|Mm|bbbcbb	Gambali|Mm|878781	Bracciali|Mm|a2a2a2	Guanti|Mm|9d9d9d	Stivali|Mm|c9c9c9
-bd_m_5290[_body]_a	667754	Gambe nude|P-|f0e0e5	Pelle|P-|efe0e4	Braccia nude|P-|f2e2e6	Mani|P-|f0e0e4	Volto|P-|f0e5e7
-bd_m_5290[_cloth]_a	673678	Veste|V-1.7|2c2a31	Velo|V-|31323d
+bd_m_5280[_metal]_a	627563	Elmo|Mm|a1a1a1	Corazza|Mm|aaaaaa|161410
+bd_m_5290[_acc]_a	632656	Corazza|Mm|bbbcbb	Gambali|Mm|878781	Bracciali|Mm|a2a2a2	Guanti|Mm|9d9d9d	Stivali|Mm|c9c9c9
+bd_m_5290[_body]_a	641715	Gambe nude|P-|f0e0e5	Pelle|P-|efe0e4	Braccia nude|P-|f2e2e6	Mani|P-|f0e0e4	Volto|P-|f0e5e7
+bd_m_5290[_cloth]_a	647639	Veste|V-1.7|2c2a31	Velo|V-|31323d
 bd_m_5290[_face]_a	-	Volto|P-|e8d9db|3f2d19
 bd_m_5290[_pattern]_a	-	Decorazioni|V-|d1d2d9
 bd_m_5290_tranceeye[_tranceeye]_a	-	Occhi|P-|d5d5d4|a579ef|d2e878
-bd_m_5300_a	2018693	Gonna|Vs2.5|252735	Busto|V-2.5|292b39	Busto|Cc|332721	Stivali|Cc1.8|2d1f19|+6d5e4d	Guanti|Cc|453526|3b2008	Corazza|M-1.7|70716e	Elmo|M-1.7|757673|2e1c1a	Bracciali|M-1.7|6e6f6c	Pantaloni|V-2.5|4b4745	Maniche|Cc|412b18	Pantaloni|Cc|34251b	Cintura|V-2.5|262736	Gorgiera|M-1.7|848784	Copricapo|V-2.3|102a3a|33393a|3f2c1b	Maglia di ferro|Mg2.7|313031	Maniche|V-2.5|282938
+bd_m_5300_a	651928	Gonna|Vs2.5|252735	Busto|V-2.5|292b39	Busto|Cc|332721	Stivali|Cc1.8|2d1f19|+6d5e4d	Guanti|Cc|453526|3b2008	Corazza|M-1.7|70716e	Elmo|M-1.7|757673|2e1c1a	Bracciali|M-1.7|6e6f6c	Pantaloni|V-2.5|4b4745	Maniche|Cc|412b18	Pantaloni|Cc|34251b	Cintura|V-2.5|262736	Gorgiera|M-1.7|848784	Copricapo|V-2.3|102a3a|33393a|3f2c1b	Maglia di ferro|Mg2.7|313031	Maniche|V-2.5|282938
 bd_m_5300_brooch_a	-	Spilla|A-|8c7960
 bd_m_5300_mant_v2_a	-	Mantello|V-2.0|2b2825
-bd_m_5310_a	2036401	Gonna|V-|6b6259|+b9b2b0	Corazza|M-|a09c99	Busto|V-|4d3e3b|+85796d|+cbc3bf	Bracciali|M-|979390	Gambali|M-|a8a4a1	Maniche|V-|3f3b37	Stivali|C-|4a4644	Pantaloni|V-|737a7e|+261b15|+cbc2be	Becco|P-|765640|+794f5e|+938b7e	Gorgiera|M-|9d9997	Cintura|C-|bdb6b4	Guanti|M-|b2aeab	Guanti|C-|3f3b37	Elmo|M-|b0aca9
-bd_m_5310_head_a	714019	Elmo|M-|7c7975	Piume|A-2.0|32231c|19100a
-bd_m_5310_wing_a	2054997	Artigli|M-|625e5d	Piumaggio|Vp|785535|+bea47e	Ali|Vp|563c29
-bd_m_5320_a	2056895	Busto|V-1.7|39312c|231e1a|=d6d7d6:161514|+585538	Maniche|V-|3b3230|241d1c|4f392a|+6c6662	Gonna|V-|343334	Stivali|C-|312b27|+81634a	Guanti|C-|352d2b	Corazza|M-|7c7674|382922	Bracciali|M-|726b6c	Gorgiera|M-|6b625f	Pantaloni|Cc2.0|d6d7d6	Copricapo|V-|342c25|271f1a	Fodera del mantello|Cc2.0|39312b|16110d|=d3d4d4:161514	Elmo|M-|766d67	Scaglie|Mm|6a6e66|19180e|+4d382a	Cappello|Cc2.0|302825|=a9a8a8:191817	Sangue|S-|341313
-bd_m_5320_metal_blood_a	2075098	Scaglie|Mm|8d8a89	Sangue|S-|7a3b3c
+bd_m_5310_a	669636	Gonna|V-|6b6259|+b9b2b0	Corazza|M-|a09c99	Busto|V-|4d3e3b|+85796d|+cbc3bf	Bracciali|M-|979390	Gambali|M-|a8a4a1	Maniche|V-|3f3b37	Stivali|C-|4a4644	Pantaloni|V-|737a7e|+261b15|+cbc2be	Becco|P-|765640|+794f5e|+938b7e	Gorgiera|M-|9d9997	Cintura|C-|bdb6b4	Guanti|M-|b2aeab	Guanti|C-|3f3b37	Elmo|M-|b0aca9
+bd_m_5310_head_a	688232	Elmo|M-|7c7975	Piume|A-2.0|32231c|19100a
+bd_m_5310_wing_a	78195	Artigli|M-|625e5d	Piumaggio|Vp|785535|+bea47e	Ali|Vp|563c29
+bd_m_5320_a	80093	Busto|V-1.7|39312c|231e1a|=d6d7d6:161514|+585538	Maniche|V-|3b3230|241d1c|4f392a|+6c6662	Gonna|V-|343334	Stivali|C-|312b27|+81634a	Guanti|C-|352d2b	Corazza|M-|7c7674|382922	Bracciali|M-|726b6c	Gorgiera|M-|6b625f	Pantaloni|Cc2.0|d6d7d6	Copricapo|V-|342c25|271f1a	Fodera del mantello|Cc2.0|39312b|16110d|=d3d4d4:161514	Elmo|M-|766d67	Scaglie|Mm|6a6e66|19180e|+4d382a	Cappello|Cc2.0|302825|=a9a8a8:191817	Sangue|S-|341313
+bd_m_5320_metal_blood_a	116547	Scaglie|Mm|8d8a89	Sangue|S-|7a3b3c
 bd_m_5330_clip_a	-	Spilla|A-|6c6e6c
-bd_m_5340_a	2075613	Pelliccia|V-|544c46	Busto|Vc2.0|382f29|141311|+010100	Pantaloni|Vc2.0|393026|131313|+000100	Gonna|V-2.0|23231e|191913	Maniche|Vc2.0|2e2421|141414|+000000	Stivali|Cc2.0|2d1f10|474239|+665e54|+aeb0ac	Bracciali|M-2.0|57544c	Corazza|M-2.0|52524f
+bd_m_5340_a	690625	Pelliccia|V-|544c46	Busto|Vc2.0|382f29|141311|+010100	Pantaloni|Vc2.0|393026|131313|+000100	Gonna|V-2.0|23231e|191913	Maniche|Vc2.0|2e2421|141414|+000000	Stivali|Cc2.0|2d1f10|474239|+665e54|+aeb0ac	Bracciali|M-2.0|57544c	Corazza|M-2.0|52524f
 bd_m_5340_color_a	-	Capelli|H-|7b7b77
-bd_m_5340_skin_a	730221	Volto|P-|4c413a	Pelle|P-|423730|131314	Braccia nude|P-|443831|151414	Mani|P-|453931	Gambe nude|P-|3f342e
-bd_m_5345_a	2086547	Pelliccia|V-|544c46	Busto|Vc|382f29	Pantaloni|Vc|393026	Gonna|V-|23231e	Maniche|Vc|2e2421	Stivali|Cc|2d1f10	Bracciali|M-|57544c	Corazza|M-|52524f
+bd_m_5340_skin_a	701559	Volto|P-|4c413a	Pelle|P-|423730|131314	Braccia nude|P-|443831|151414	Mani|P-|453931	Gambe nude|P-|3f342e
+bd_m_5345_a	690625	Pelliccia|V-|544c46	Busto|Vc|382f29	Pantaloni|Vc|393026	Gonna|V-|23231e	Maniche|Vc|2e2421	Stivali|Cc|2d1f10	Bracciali|M-|57544c	Corazza|M-|52524f
 bd_m_5345_color_a	-	Capelli|H-|7b7b77
-bd_m_5345_skin_a	730221	Volto|P-|4c413a	Pelle|P-|423730	Braccia nude|P-|443831	Mani|P-|453931	Gambe nude|P-|3f342e
-bd_m_5350_a	392024	Volto|P-|c7b1b3	Piedi|P-|d0bfb9	Pelle|P-|d6c2ba	Braccia nude|P-|d5c2be	Mani|P-|d8c1ba	Gambe nude|P-|d2beb7
-bd_m_5360[5360]_a	735821	Pelle|P-|282223	Gambe nude|P-|2c2425	Piedi|P-|302628	Mani|P-|312829	Volto|P-|282425
-bd_m_5360_fabric[clothes]_a	742252	Veste|V-|392535|+827b7e	Maniche|Vs|502f2f
-bd_m_5360_fabric[others]_a	2097481	Sopragonna|Vs|4b2a2b	Fascia|Vs|4e312e	Sandali|C-|4f4234
+bd_m_5345_skin_a	701559	Volto|P-|4c413a	Pelle|P-|423730	Braccia nude|P-|443831	Mani|P-|453931	Gambe nude|P-|3f342e
+bd_m_5350_a	365239	Volto|P-|c7b1b3	Piedi|P-|d0bfb9	Pelle|P-|d6c2ba	Braccia nude|P-|d5c2be	Mani|P-|d8c1ba	Gambe nude|P-|d2beb7
+bd_m_5360[5360]_a	707159	Pelle|P-|282223	Gambe nude|P-|2c2425	Piedi|P-|302628	Mani|P-|312829	Volto|P-|282425
+bd_m_5360_fabric[clothes]_a	713590	Veste|V-|392535|+827b7e	Maniche|Vs|502f2f
+bd_m_5360_fabric[others]_a	715242	Sopragonna|Vs|4b2a2b	Fascia|Vs|4e312e	Sandali|C-|4f4234
 bd_m_5360_face[5360_face]_a	-	Volto|P-|2d2a2c
-bd_m_5370[5370_body]_a	207008	Corazza|M-2.0|71573f	Busto|Vs|46413f	Bracciali|M-2.0|826448	Cintura|Vs|484442	Gorgiera|M-2.0|785d40	Maniche|Vs|272927	Gambali|M-2.0|735940	Elmo|M-2.0|755a3e
+bd_m_5370[5370_body]_a	185126	Corazza|M-2.0|71573f	Busto|Vs|46413f	Bracciali|M-2.0|826448	Cintura|Vs|484442	Gorgiera|M-2.0|785d40	Maniche|Vs|272927	Gambali|M-2.0|735940	Elmo|M-2.0|755a3e
 bd_m_5370[5370_face]_a	-	Volto|P-|7f6352
-bd_m_5370[5370_others]_a	214240	Gambali|M-2.0|705a49	Stivali|M-2.0|695545	Pantaloni|V-2.0|272826	Elmo|M-2.0|7c644e	Bracciali|M-2.0|88694f	Guanti|C-2.0|3a3025	Guanti|M-2.0|8b6b4f
+bd_m_5370[5370_others]_a	192358	Gambali|M-2.0|705a49	Stivali|M-2.0|695545	Pantaloni|V-2.0|272826	Elmo|M-2.0|7c644e	Bracciali|M-2.0|88694f	Guanti|C-2.0|3a3025	Guanti|M-2.0|8b6b4f
 bd_m_5370_body_damage_a	-	Corazza|M-2.0|715744
 bd_m_5380[_body]_a	-	Volto|P-|766869
-bd_m_5380[_farbric]_a	2103198	Gonna|Vs2.0|252625	Busto|Vs2.0|252725|101014	Maniche|Vs2.0|252625|6b2a21	Veste|V-|0d0e15|535e66|693027	Cappotto|Vs2.0|747b7d
-bd_m_5380[_leather]_a	234911	Busto|Cc|190f0b|+3f1110|+541e1d	Stivali|Cc|453b3a|191613	Cintura|Cc|412f23	Guanti|Cc|55493f	Maniche|Cc|554747	Colletto|Cc|471616	Cappello|Cc|3f0f0f
-bd_m_5380[_metal]_a	249748	Corazza|Mm1.7|767272	Bracciali|Mm1.7|636061	Gorgiera|Mm1.7|726c6c
+bd_m_5380[_farbric]_a	199500	Gonna|Vs2.0|252625	Busto|Vs2.0|252725|101014	Maniche|Vs2.0|252625|6b2a21	Veste|V-|0d0e15|535e66|693027	Cappotto|Vs2.0|747b7d
+bd_m_5380[_leather]_a	214127	Busto|Cc|190f0b|+3f1110|+541e1d	Stivali|Cc|453b3a|191613	Cintura|Cc|412f23	Guanti|Cc|55493f	Maniche|Cc|554747	Colletto|Cc|471616	Cappello|Cc|3f0f0f
+bd_m_5380[_metal]_a	228964	Corazza|Mm1.7|767272	Bracciali|Mm1.7|636061	Gorgiera|Mm1.7|726c6c
 bd_m_5380[_pattern]_a	-	Ricami|A-2.0|732f24|a0a1a0
 bd_m_5380_circlet[circlet]_a	-	Elmo|M-|abaaa5
 bd_m_5390[_face]_a	-	Volto|P-|e4d4d6|3f2d19
-bd_m_5390[_innder]_a	2117825	Sottoveste|V-|b5b4b5	Cuffia|V-|c5c5c5
-bd_m_5390[_leather]_a	2121010	Busto|Vc|141419|232124	Gonna|Vc|141419|232224	Stivali|Cc|151419|262426	Maniche|Vc|141419|252426	Velo|Vc|151419|272428	Guanti|Cc|161519|1e1d1f
+bd_m_5390[_innder]_a	239370	Sottoveste|V-|b5b4b5	Cuffia|V-|c5c5c5
+bd_m_5390[_leather]_a	242555	Busto|Vc|141419|232124	Gonna|Vc|141419|232224	Stivali|Cc|151419|262426	Maniche|Vc|141419|252426	Velo|Vc|151419|272428	Guanti|Cc|161519|1e1d1f
 bd_m_5390[_pattern]_a	-	Ricami|A-|bdbcbd
-bd_m_5390_necklace[necklace]_a	751190	Collana|A-|413b34	Cristallo|A-|086d9f|6b3d0e|b26ca7
+bd_m_5390_necklace[necklace]_a	720959	Collana|A-|413b34	Cristallo|A-|086d9f|6b3d0e|b26ca7
 bd_m_5390_tranceeye[_tranceeye]_a	-	Occhi|P-|d5d5d4|a579ef|d2e878
-bd_m_5500[01]_a	2126193	Mantello|V-|283442|101316	Corazza|M-|5a5654	Bracciali|M-|626160	Cinture|C-|42392f|141110	Cintura|M-|595858
+bd_m_5500[01]_a	722716	Mantello|V-|283442|101316	Corazza|M-|5a5654	Bracciali|M-|626160	Cinture|C-|42392f|141110	Cintura|M-|595858
 bd_m_5500[arm]_a	-	Guanti|M-|524e4c|191a19
-bd_m_5500[chain]_a	758679	Gambali|Mg|70757a	Cintura|Mg|72777c
-bd_m_5500[head]_a	760349	Copricapo|V-|263444|101316|+020203	Elmo|M-|5b5856
-bd_m_5500_02_a	2131925	Gonna|V-|293541|+707a82	Corazza|M-|575453	Busto|V-|111111|111110|181717
-bd_m_5500_leg_a	770829	Gonna|V-|34302d|181616	Scarsella|M-|54514f	Stivali|M-|575351	Corazza|M-|615e5a
-bd_m_5510[leg]_a	2135482	Gambali|Mg|665d5a	Stivali|M-|6b655d	Busto|Vs|665d50	Pantaloni|Vs|5f5549	Stivali|Cc|2f241b|19140e
-bd_m_5510_chain_a	2140740	Corazza|Mg2.5|5b5959	Bracciali|Mg2.5|5c5959
+bd_m_5500[chain]_a	728448	Gambali|Mg|70757a	Cintura|Mg|72777c
+bd_m_5500[head]_a	730118	Copricapo|V-|263444|101316|+020203	Elmo|M-|5b5856
+bd_m_5500_02_a	737026	Gonna|V-|293541|+707a82	Corazza|M-|575453	Busto|V-|111111|111110|181717
+bd_m_5500_leg_a	740583	Gonna|V-|34302d|181616	Scarsella|M-|54514f	Stivali|M-|575351	Corazza|M-|615e5a
+bd_m_5510[leg]_a	746807	Gambali|Mg|665d5a	Stivali|M-|6b655d	Busto|Vs|665d50	Pantaloni|Vs|5f5549	Stivali|Cc|2f241b|19140e
+bd_m_5510_chain_a	752065	Corazza|Mg2.5|5b5959	Bracciali|Mg2.5|5c5959
 bd_m_5510_furbase_a	-	Pelliccia|V-2.5|29331e
-bd_m_5510_hd_a	2143262	Elmo|M-|8d837a	Piume|A-|9e5046|4c4c4c
+bd_m_5510_hd_a	754587	Elmo|M-|8d837a	Piume|A-|9e5046|4c4c4c
 bd_m_5510_scarf_a	-	Sciarpa|V-|a89d86
-bd_m_5510_surcoat_a	2144326	Veste|V-|9f9995|922919	Busto|Cc|453e35	Busto|C-|32231c
-bd_m_5510_wing_a	2146749	Artigli|M-|625e5d	Ali|Vp|2e2725|+7b4e3a|+b9aa99
-bd_m_5520[cloak]_a	790155	Mantello|V-|282c28	Sciarpa|V-5.0|191919	Corazza|Mm|53493d|141311	Gorgiera|Mm|bfb2a3
-bd_m_5520[head]_a	794024	Cappello|Cc|2d2724	Copricapo|V-|24231f|161616	Elmo|M-|857d74
-bd_m_5520[leg]_a	798130	Pantaloni|V-|25221c|17150f	Stivali|C-|292421|191614	Corazza|M-|998c84	Busto|V-|16150e|23211b
-bd_m_5520_a	803370	Gonna|Vs|5b5147|+a19b96	Busto|Vs|463a33	Maniche|Vs|3f3831|+877e73	Corazza|Mm|8e8988	Colletto|Vs|776e68	Cintura|Cc1.7|41322c
-bd_m_5520_arm_a	811736	Guanti|C-|312d29	Bracciali|M-|817f7e
+bd_m_5510_surcoat_a	755651	Veste|V-|9f9995|922919	Busto|Cc|453e35	Busto|C-|32231c
+bd_m_5510_wing_a	758074	Artigli|M-|625e5d	Ali|Vp|2e2725|+7b4e3a|+b9aa99
+bd_m_5520[cloak]_a	759909	Mantello|V-|282c28	Sciarpa|V-5.0|191919	Corazza|Mm|53493d|141311	Gorgiera|Mm|bfb2a3
+bd_m_5520[head]_a	763778	Cappello|Cc|2d2724	Copricapo|V-|24231f|161616	Elmo|M-|857d74
+bd_m_5520[leg]_a	767884	Pantaloni|V-|25221c|17150f	Stivali|C-|292421|191614	Corazza|M-|998c84	Busto|V-|16150e|23211b
+bd_m_5520_a	773124	Gonna|Vs|5b5147|+a19b96	Busto|Vs|463a33	Maniche|Vs|3f3831|+877e73	Corazza|Mm|8e8988	Colletto|Vs|776e68	Cintura|Cc1.7|41322c
+bd_m_5520_arm_a	781490	Guanti|C-|312d29	Bracciali|M-|817f7e
 bd_m_5530[_mask]_a	-	Maschera|M-|838282
 bd_m_5530[arm]_a	-	Guanti|C-|2f2b29|171716
-bd_m_5530[body_1]_a	2148584	Mantello|V-|433735	Busto|Vs|2e2d2c	Cintura|Cc|2a2224	Gonna|Vs|272526
-bd_m_5530[body_2]_a	823842	Busto|Cc|312d29|+3a1414	Maniche|Cc|38332d	Colletto|Cc|2e2927
+bd_m_5530[body_1]_a	786145	Mantello|V-|433735	Busto|Vs|2e2d2c	Cintura|Cc|2a2224	Gonna|Vs|272526
+bd_m_5530[body_2]_a	792693	Busto|Cc|312d29|+3a1414	Maniche|Cc|38332d	Colletto|Cc|2e2927
 bd_m_5530[face]_a	-	Volto|P-|b59987
-bd_m_5530[leg]_a	2155132	Gonna|Vs|191818|21201f	Stivali|Cc|322d29
-bd_m_5540[arm]_a	829549	Bracciali|M-|5f5a5a	Maniche|Vs|342b25|1a1512	Maniche|V-|2e2d2e	Catene|Mg|7a7473
-bd_m_5540[body_1]_a	833160	Corazza|M-|636160	Scarsella|M-|676463	Spallacci|M-|676465
-bd_m_5540[body_2]_a	2157054	Gonna|Vs|443429	Corazza|M-|686563	Gambali|M-|868482
+bd_m_5530[leg]_a	795476	Gonna|Vs|191818|21201f	Stivali|Cc|322d29
+bd_m_5540[arm]_a	797398	Bracciali|M-|5f5a5a	Maniche|Vs|342b25|1a1512	Maniche|V-|2e2d2e	Catene|Mg|7a7473
+bd_m_5540[body_1]_a	801009	Corazza|M-|636160	Scarsella|M-|676463	Spallacci|M-|676465
+bd_m_5540[body_2]_a	806237	Gonna|Vs|443429	Corazza|M-|686563	Gambali|M-|868482
 bd_m_5540[head]_a	-	Elmo|M-|6f6c68
-bd_m_5540[leg]_a	2160044	Gambali|M-|635e60	Gonna|V-|292320|161311	Ginocchiere|M-|4a494a	Stivali|C-|3a2821|191410
+bd_m_5540[leg]_a	809227	Gambali|M-|635e60	Gonna|V-|292320|161311	Ginocchiere|M-|4a494a	Stivali|C-|3a2821|191410
 bd_m_5550[_fur]_a	-	Sopracciglia e ciglia|H-|363b49|101216
-bd_m_5550[body]_a	2163508	Gonna|V-|6b6d63	Mantello|V-|23231e	Busto|Vs|68695d	Maniche|Vs|686b60	Colletto|Vs|9a968c	Cintura|Vs|91887d	Guanti|M-|5f5350	Gambali|M-|60595a
+bd_m_5550[body]_a	812691	Gonna|V-|6b6d63	Mantello|V-|23231e	Busto|Vs|68695d	Maniche|Vs|686b60	Colletto|Vs|9a968c	Cintura|Vs|91887d	Guanti|M-|5f5350	Gambali|M-|60595a
 bd_m_5550[hood]_a	-	Cappuccio|V-|242420|+b0aca3
-bd_m_5550[leg]_a	855998	Gonna|V-|252420	Pantaloni|V-|302a25	Stivali|V-|292624|151312	Cintura|V-|443c34
-bd_m_5550_a	860428	Volto|P-|c1adaf	Mani|P-|d5b4af	Piedi|P-|c1a29b
-bd_m_5550_bone_a	190373	Dettagli del volto|P-|585149	Ossa|A-|4f4b46
-bd_m_5560[5060]_a	866409	Volto|P-|282223	Mani|P-|312829
-bd_m_5560[arm]_a	870119	Maniche|V-|37312a	Guanti|V-|3e3830
+bd_m_5550[leg]_a	822785	Gonna|V-|252420	Pantaloni|V-|302a25	Stivali|V-|292624|151312	Cintura|V-|443c34
+bd_m_5550_a	827215	Volto|P-|c1adaf	Mani|P-|d5b4af	Piedi|P-|c1a29b
+bd_m_5550_bone_a	170528	Dettagli del volto|P-|585149	Ossa|A-|4f4b46
+bd_m_5560[5060]_a	833196	Volto|P-|282223	Mani|P-|312829
+bd_m_5560[arm]_a	836906	Maniche|V-|37312a	Guanti|V-|3e3830
 bd_m_5560[head]_a	-	Copricapo|V-|2a2a27
-bd_m_5560[leg]_a	872569	Pantaloni|V-|292826	Stivali|C-|292928|141413	Cintura|C-|2e2d27	Busto|V-|272423
-bd_m_5560_a	2173602	Mantellina|V-|181918|181918|131313	Gonna|V-|242221|141414	Cintura|V-|272423|151413	Maniche|V-|282523|141413
+bd_m_5560[leg]_a	839356	Pantaloni|V-|292826	Stivali|C-|292928|141413	Cintura|C-|2e2d27	Busto|V-|272423
+bd_m_5560_a	845817	Mantellina|V-|181918|181918|131313	Gonna|V-|242221|141414	Cintura|V-|272423|151413	Maniche|V-|282523|141413
 bd_m_5560_face[5060_face]_a	-	Volto|P-|2b2929|1b1819
-bd_m_5570[arm]_a	885452	Bracciali|M-|4f4543	Guanti|Cc|40382f
-bd_m_5570[body_1]_a	2178746	Corazza|M-|524a4c|+341919|310403	Busto|Cc|2a2119|19100b	Gonna|Cc|4b3631
-bd_m_5570[body_2]_a	892539	Corazza|M-|50494a|191515	Bracciali|M-|524a4b	Maniche|V-|525252
+bd_m_5570[arm]_a	850961	Bracciali|M-|4f4543	Guanti|Cc|40382f
+bd_m_5570[body_1]_a	854593	Corazza|M-|524a4c|+341919|310403	Busto|Cc|2a2119|19100b	Gonna|Cc|4b3631
+bd_m_5570[body_2]_a	858048	Corazza|M-|50494a|191515	Bracciali|M-|524a4b	Maniche|V-|525252
 bd_m_5570[hd]_a	-	Elmo|M-1.8|51494b
-bd_m_5570[lg]_a	896084	Stivali|M-|4a4346	Gambali|M-2.0|453d3f|191010	Busto|V-|4a3d3d
-bd_m_5580[arm]_a	900172	Maniche|V-|101110|252321	Guanti|C-|101110|5c5c5d
-bd_m_5580[body2]_a	902109	Busto|V-|222222|1a1a1a|141414	Maniche|V-|141414|232323
-bd_m_5580[body]_a	2182201	Gonna|V-|111010|181614|25221e	Mantellina|V-|1e1e1c|141413	Cintura|C-|121211|1e1e1d	Colletto|V-|131313|201e1c	Pantaloni|V-|12110f|1d1b18	Gorgiera|Mm|6e6d69	Copricapo|V-|111010|1d1b19
+bd_m_5570[lg]_a	861593	Stivali|M-|4a4346	Gambali|M-2.0|453d3f|191010	Busto|V-|4a3d3d
+bd_m_5580[arm]_a	865681	Maniche|V-|101110|252321	Guanti|C-|101110|5c5c5d
+bd_m_5580[body2]_a	867618	Busto|V-|222222|1a1a1a|141414	Maniche|V-|141414|232323
+bd_m_5580[body]_a	868352	Gonna|V-|111010|181614|25221e	Mantellina|V-|1e1e1c|141413	Cintura|C-|121211|1e1e1d	Colletto|V-|131313|201e1c	Pantaloni|V-|12110f|1d1b18	Gorgiera|Mm|6e6d69	Copricapo|V-|111010|1d1b19
 bd_m_5580[hd]_a	-	Elmo|M-|423630
-bd_m_5580[leg]_a	907627	Gonna|V-|111110|2d2b27|+565249	Stivali|C-|10110d|2c2a26|181714|+4e4b45	Busto|V-|111110|222121|1a191a
+bd_m_5580[leg]_a	873136	Gonna|V-|111110|2d2b27|+565249	Stivali|C-|10110d|2c2a26|181714|+4e4b45	Busto|V-|111110|222121|1a191a
 bd_m_5580_head_a	-	Volto|P-|77696a
-bd_m_5590[arm]_a	909714	Guanti|M-2.0|82623c	Guanti|Cc2.0|3a2b21
-bd_m_5590[body2]_a	912659	Gambali|M-2.0|82613d|3c3739	Bracciali|M-2.0|694f34	Corazza|M-2.0|7c5d3c	Maniche|Cc2.0|2c1f15|212123	Corazza|Mg|54493c
-bd_m_5590[body]_a	916747	Corazza|M-2.0|7f6138|+9d9793	Gambali|Mg|3d4044|+121d33	Cintura|M-1.8|6c5d4f|+112035	Bracciali|M-1.9|795b36|+918e8b
-bd_m_5590[head]_a	921933	Elmo|M-2.0|7d5f38	Gorgiera|M-2.0|765b3a	Corazza|M-2.0|84643a
-bd_m_5590[leg]_a	927215	Gonna|Vs|2e2621	Gambali|M-2.0|6f5431|2d1f00	Stivali|M-2.0|755934|281b00	Busto|Vs|29231e	Busto|V-2.0|3a332e|+71542c
-bd_m_5600[01]_a	2186985	Sopravveste|V-|1f353a	Corazza|Mm|70706e	Cinghie|C-|332822	Bracciali|Mm|63625f	Cintura|Mm|686763	Gorgiera|Mm|6c6b68
-bd_m_5600[02]_a	2195993	Pelliccia|V-|a09ea5	Maniche|Vs|2c3c3d	Sciarpa|Vs|21363e	Corazza|Mg|686968	Cinghie|C-|483b37	Bracciali|Mg|686968
+bd_m_5590[arm]_a	875223	Guanti|M-2.0|82623c	Guanti|Cc2.0|3a2b21
+bd_m_5590[body2]_a	878168	Gambali|M-2.0|82613d|3c3739	Bracciali|M-2.0|694f34	Corazza|M-2.0|7c5d3c	Maniche|Cc2.0|2c1f15|212123	Corazza|Mg|54493c
+bd_m_5590[body]_a	882256	Corazza|M-2.0|7f6138|+9d9793	Gambali|Mg|3d4044|+121d33	Cintura|M-1.8|6c5d4f|+112035	Bracciali|M-1.9|795b36|+918e8b
+bd_m_5590[head]_a	887442	Elmo|M-2.0|7d5f38	Gorgiera|M-2.0|765b3a	Corazza|M-2.0|84643a
+bd_m_5590[leg]_a	892724	Gonna|Vs|2e2621	Gambali|M-2.0|6f5431|2d1f00	Stivali|M-2.0|755934|281b00	Busto|Vs|29231e	Busto|V-2.0|3a332e|+71542c
+bd_m_5600[01]_a	898252	Sopravveste|V-|1f353a	Corazza|Mm|70706e	Cinghie|C-|332822	Bracciali|Mm|63625f	Cintura|Mm|686763	Gorgiera|Mm|6c6b68
+bd_m_5600[02]_a	907260	Pelliccia|V-|a09ea5	Maniche|Vs|2c3c3d	Sciarpa|Vs|21363e	Corazza|Mg|686968	Cinghie|C-|483b37	Bracciali|Mg|686968
 bd_m_5600[head]_a	-	Elmo|M-|807f79
-bd_m_5600[leg]_a	2203528	Pantaloni|V-|212021	Stivali|C-|392b22	Corazza|M-|d6d7d6
-bd_m_5600_arm_a	952276	Bracciali|M-|8c8a86	Guanti|C-|372e26
-bd_m_5610[arm]_a	957204	Guanti|Cc|4e433e	Guanti|M-|7e7e7e
+bd_m_5600[leg]_a	914795	Pantaloni|V-|212021	Stivali|C-|392b22	Corazza|M-|d6d7d6
+bd_m_5600_arm_a	917785	Bracciali|M-|8c8a86	Guanti|C-|372e26
+bd_m_5610[arm]_a	922713	Guanti|Cc|4e433e	Guanti|M-|7e7e7e
 bd_m_5610[cape]_a	-	Sciarpa|V-|4e282a
-bd_m_5610[head]_a	961724	Elmo|M-|878787	Gorgiera|M-|898989
-bd_m_5610[leg]_a	963238	Gonna|V-|292a29	Pantaloni|Cc|443c3a	Stivali|Cc|4d423f|+858585	Gambali|M-|7d7d7d
-bd_m_5610[p1]_a	2206518	Gonna|V-|3a2d29	Corazza|Mm|828382	Bracciali|Mm|808080	Elmo|Mm|828181	Cintura|Mm|afaba8
-bd_m_5610[p2]_a	2213204	Busto|Cc|4f4135	Mantellina|Vs|4d2d2e	Gambali|Mm|818081	Maniche|Cc|353131	Corno|A-|4a4229|101008|19170e
+bd_m_5610[head]_a	927233	Elmo|M-|878787	Gorgiera|M-|898989
+bd_m_5610[leg]_a	928747	Gonna|V-|292a29	Pantaloni|Cc|443c3a	Stivali|Cc|4d423f|+858585	Gambali|M-|7d7d7d
+bd_m_5610[p1]_a	935205	Gonna|V-|3a2d29	Corazza|Mm|828382	Bracciali|Mm|808080	Elmo|Mm|828181	Cintura|Mm|afaba8
+bd_m_5610[p2]_a	941891	Busto|Cc|4f4135	Mantellina|Vs|4d2d2e	Gambali|Mm|818081	Maniche|Cc|353131	Corno|A-|4a4229|101008|19170e
 bd_m_5610_wing_a	-	Ali|Vp|3e322a|+8b8682
 bd_m_5620[arm]_a	-	Guanti|C-3.0|23211e
-bd_m_5620[body]_a	985404	Busto|Cc2.0|292725	Gonna|Vs3.0|262423|1a1919|151312	Cintura|Cc2.0|252222|141211	Colletto|Cc1.8|59544f|+9e9c94|+201c1a	Maniche|Vs3.0|221d1b	Maniche|Cc2.0|252323|1a1818
-bd_m_5620[leg]_a	992267	Gonna|V-3.0|1f1f1f	Stivali|C-3.0|25211d|161514
+bd_m_5620[body]_a	947452	Busto|Cc2.0|292725	Gonna|Vs3.0|262423|1a1919|151312	Cintura|Cc2.0|252222|141211	Colletto|Cc1.8|59544f|+9e9c94|+201c1a	Maniche|Vs3.0|221d1b	Maniche|Cc2.0|252323|1a1818
+bd_m_5620[leg]_a	954315	Gonna|V-3.0|1f1f1f	Stivali|C-3.0|25211d|161514
 bd_m_5620[mantle]_a	-	Mantello|V-2.0|121211|1c1b1b
 bd_m_5620_face_a	-	Volto|P-|7c6050
 bd_m_5620_hood_a	-	Cappuccio|V-3.0|131316|1d1d1d
-bd_m_5630[arm]_a	994306	Guanti|C-|121212	Guanti|M-|656362	Bracciali|M-|696867	Maniche|V-|121111|1d1e1c
+bd_m_5630[arm]_a	956354	Guanti|C-|121212	Guanti|M-|656362	Bracciali|M-|696867	Maniche|V-|121111|1d1e1c
 bd_m_5630[head]_a	-	Elmo|Mm1.7|5f5d5c
-bd_m_5630[leg]_a	1001469	Gonna|Vs|171617|1f1f1f	Stivali|Mm|605d5c	Gambali|Mm|6b6968	Cintura|Mm|221a17	Corazza|Mm|221a1e
-bd_m_5630_a	2218765	Busto|Vs2.0|111111|1a1a19	Gonna|Vs2.0|111211	Corazza|Mm|605f5e	Maniche|Vs2.0|111111|232322	Cintura|Vs2.0|131313|323232	Frange|Vp|464542|141414	Colletto|Vs2.0|121212
-bd_m_5640[arm]_a	1017625	Bracciali|M-|989581	Guanti|C-|5a493c|161410
-bd_m_5640[body]_a	1020591	Corazza|M-|98947d	Maglia|Mg1.8|3f413f	Spallacci|M-|9f9b82	Borse|C-|4e5044	Scarsella|M-|9f9b82	Gorgiera|M-|a29e84
-bd_m_5640[head]_a	1029554	Calotta|M-|96937f	Elmo|M-|979695
-bd_m_5640[leg]_a	1033147	Gonna|Vs2.0|362e25|10100e	Stivali|Mm|918e79	Gambali|Mm|999682
+bd_m_5630[leg]_a	963517	Gonna|Vs|171617|1f1f1f	Stivali|Mm|605d5c	Gambali|Mm|6b6968	Cintura|Mm|221a17	Corazza|Mm|221a1e
+bd_m_5630_a	970212	Busto|Vs2.0|111111|1a1a19	Gonna|Vs2.0|111211	Corazza|Mm|605f5e	Maniche|Vs2.0|111111|232322	Cintura|Vs2.0|131313|323232	Frange|Vp|464542|141414	Colletto|Vs2.0|121212
+bd_m_5640[arm]_a	979169	Bracciali|M-|989581	Guanti|C-|5a493c|161410
+bd_m_5640[body]_a	982135	Corazza|M-|98947d	Maglia|Mg1.8|3f413f	Spallacci|M-|9f9b82	Borse|C-|4e5044	Scarsella|M-|9f9b82	Gorgiera|M-|a29e84
+bd_m_5640[head]_a	991098	Calotta|M-|96937f	Elmo|M-|979695
+bd_m_5640[leg]_a	994691	Gonna|Vs2.0|362e25|10100e	Stivali|Mm|918e79	Gambali|Mm|999682
 bd_m_5640_hair_a	-	Capelli|H-|646360|161515
 bd_m_5640_ornmanet_a	-	Pelliccia|V-|4c3b2d|190f0c
 bd_m_5640_skin_a	-	Volto|P-|4b3f39
-bd_m_5650[_1]_a	1040151	Gonna|V-|413121	Busto|V-|372821|191716	Maniche|V-|382514	Colletto|Vs2.0|a8a28d	Corazza|M-|b09866
-bd_m_5650[_2]_a	2227722	Mantellina|V-|b1a98a|482912	Maniche|V-|6b4b25	Bracciali|M-|7a6645	Corazza|M-|7c6745
+bd_m_5650[_1]_a	1001695	Gonna|V-|413121	Busto|V-|372821|191716	Maniche|V-|382514	Colletto|Vs2.0|a8a28d	Corazza|M-|b09866
+bd_m_5650[_2]_a	1007808	Mantellina|V-|b1a98a|482912	Maniche|V-|6b4b25	Bracciali|M-|7a6645	Corazza|M-|7c6745
 bd_m_5650[_cloak]_a	-	Mantello|V-|cbb996
 bd_m_5650[_fur]_a	-	Sopracciglia e ciglia|H-|332e20|17140e
 bd_m_5650[arm]_a	-	Guanti|C-|442c19
-bd_m_5650[leg]_a	1048981	Gonna|V-|282421	Stivali|Cc|44301f|161616	Busto|V-|292522
-bd_m_5650_a	1051035	Volto|P-|c9b1a6	Braccia nude|P-|d6bdb7
-bd_m_5650_bone_a	190373	Dettagli del volto|P-|585149	Ossa|A-|4f4b46
+bd_m_5650[leg]_a	1010525	Gonna|V-|282421	Stivali|Cc|44301f|161616	Busto|V-|292522
+bd_m_5650_a	1012579	Volto|P-|c9b1a6	Braccia nude|P-|d6bdb7
+bd_m_5650_bone_a	170528	Dettagli del volto|P-|585149	Ossa|A-|4f4b46
 bd_m_5650_head_a	-	Copricapo|V-|282521
-bd_m_5660[5060]_a	1053155	Pelle|P-|282223	Gambe nude|P-|2d2526	Volto|P-|282425
-bd_m_5660_a	2230439	Mantello|V-|9b8b70	Busto|Vs|573f2f|+7d3434|+a78b64	Gonna|Vs|52422c|+ad9369	Maniche|Cc|462810|787470	Guanti|Cc|462810	Stivali|Vs|9b8b6a|+564c42|+261107	Gambali|Mm|8e8364|1e0e0c	Cintura|Cc|d6bf69|2d140c	Nastri|A-|723130	Cintura|Vs|54452f	Pantaloni|Cc|2d170e|160806|+000000	Corazza|Mm|737265
+bd_m_5660[5060]_a	1014699	Pelle|P-|282223	Gambe nude|P-|2d2526	Volto|P-|282425
+bd_m_5660_a	1018739	Mantello|V-|9b8b70	Busto|Vs|573f2f|+7d3434|+a78b64	Gonna|Vs|52422c|+ad9369	Maniche|Cc|462810|787470	Guanti|Cc|462810	Stivali|Vs|9b8b6a|+564c42|+261107	Gambali|Mm|8e8364|1e0e0c	Cintura|Cc|d6bf69|2d140c	Nastri|A-|723130	Cintura|Vs|54452f	Pantaloni|Cc|2d170e|160806|+000000	Corazza|Mm|737265
 bd_m_5660_face[5060_face]_a	-	Volto|P-|2b2929|1b1819
-bd_m_5670[arm]_a	1068729	Guanti|C-|212222|161615	Maniche|V-|2f3233|151718
-bd_m_5670[body_1]_a	1072376	Busto|V-|585a59|14161c|+0e1015	Maniche|V-|2e3032|0d0f15|16181c|+000206	Colletto|V-|404245
-bd_m_5670[body_2]_a	1081381	Pantaloni|V-|4c4d4e	Busto|V-|4d4e50	Cintura|C-|4a4b4c
-bd_m_5670[body_3]_a	2241973	Mantello|Vp|000000	Maniche|V-|25262c|131216
-bd_m_5670[head]_a	2243100	Capelli|H-|101010|161616	Elmo|M-|0b0b0c|101112|151618|+47484a
-bd_m_5670[leg]_a	1090273	Pantaloni|V-|2a2624	Stivali|C-|3a3b38|14161b	Busto|V-|252728|141617
-bd_m_5680[arm]_a	1096152	Bracciali|M-|84806d	Guanti|M-|463c35
-bd_m_5680[body]_a	2246231	Mantello|V-|716044	Busto|Cc|483a31|+95815e	Gambali|Mm|7b736b	Pantaloni|Cc|4b3b31	Corazza|Mm|9c906b	Maniche|Cc|5f4c3b	Cintura|V-|6f5c3d	Cintura|Cc|46362c
+bd_m_5670[arm]_a	1030273	Guanti|C-|212222|161615	Maniche|V-|2f3233|151718
+bd_m_5670[body_1]_a	1033920	Busto|V-|585a59|14161c|+0e1015	Maniche|V-|2e3032|0d0f15|16181c|+000206	Colletto|V-|404245
+bd_m_5670[body_2]_a	1042925	Pantaloni|V-|4c4d4e	Busto|V-|4d4e50	Cintura|C-|4a4b4c
+bd_m_5670[body_3]_a	1047559	Mantello|Vp|000000	Maniche|V-|25262c|131216
+bd_m_5670[head]_a	1048686	Capelli|H-|101010|161616	Elmo|M-|0b0b0c|101112|151618|+47484a
+bd_m_5670[leg]_a	1051817	Pantaloni|V-|2a2624	Stivali|C-|3a3b38|14161b	Busto|V-|252728|141617
+bd_m_5680[arm]_a	1057696	Bracciali|M-|84806d	Guanti|M-|463c35
+bd_m_5680[body]_a	1062039	Mantello|V-|716044	Busto|Cc|483a31|+95815e	Gambali|Mm|7b736b	Pantaloni|Cc|4b3b31	Corazza|Mm|9c906b	Maniche|Cc|5f4c3b	Cintura|V-|6f5c3d	Cintura|Cc|46362c
 bd_m_5680[head]_a	-	Copricapo|V-|7c6d4c
-bd_m_5680[leg]_a	1111138	Gonna|V-|3e3531|130000|+0d0000	Stivali|V-|5c492f|+9e9160	Cintura|V-|6d603e	Pantaloni|V-|7a6b46
+bd_m_5680[leg]_a	1070492	Gonna|V-|3e3531|130000|+0d0000	Stivali|V-|5c492f|+9e9160	Cintura|V-|6d603e	Pantaloni|V-|7a6b46
 bd_m_5690[arm]_a	-	Guanti|M-|49444a
-bd_m_5690[body2]_a	1114575	Corazza|M-|424042	Bracciali|M-|8a8575
-bd_m_5690[body]_a	2254684	Mantello|Vs|162832|0b141c	Bracciali|M-|3a393c|+000408	Corazza|M-|3a3a3e	Gorgiera|M-|3a3a3c
-bd_m_5690[head]_a	2259927	Elmo|Mm|192631|948e7f	Gorgiera|M-|8f8b85	Capelli|H-|7f8384
-bd_m_5690[leg]_a	2261879	Gonna|Vs|15222c|+0a161e|050f15	Cintura|Vs|0b1322|+08111f|d0d2aa	Gambali|M-|3e3a42	Stivali|M-|3c3a40
-bd_m_6050[_cloak]_a	1129229	Fiori|A-|fcfaf1	Gorgiera|Mm|cfc0af
-bd_m_6050[_dress]_a	1132372	Gonna|V-|ced1da	Veste|V-|d6d7e0	Pantaloni|V-|deebff
+bd_m_5690[body2]_a	1073929	Corazza|M-|424042	Bracciali|M-|8a8575
+bd_m_5690[body]_a	1075557	Mantello|Vs|162832|0b141c	Bracciali|M-|3a393c|+000408	Corazza|M-|3a3a3e	Gorgiera|M-|3a3a3c
+bd_m_5690[head]_a	1080800	Elmo|Mm|192631|948e7f	Gorgiera|M-|8f8b85	Capelli|H-|7f8384
+bd_m_5690[leg]_a	1082752	Gonna|Vs|15222c|+0a161e|050f15	Cintura|Vs|0b1322|+08111f|d0d2aa	Gambali|M-|3e3a42	Stivali|M-|3c3a40
+bd_m_6050[_cloak]_a	1088583	Fiori|A-|fcfaf1	Gorgiera|Mm|cfc0af
+bd_m_6050[_dress]_a	1091726	Gonna|V-|ced1da	Veste|V-|d6d7e0	Pantaloni|V-|deebff
 bd_m_6050[_fur]_a	-	Sopracciglia e ciglia|H-|363b49|101216
 bd_m_6050[_pattern]_a	-	Decorazioni|V-|868686|171717|+d2d3d2
-bd_m_6050_body_a	1135734	Piedi|P-|d6b4ac	Volto|P-|dcb7aa	Mani|P-|dbb7a9	Pelle|P-|e1c4b8
+bd_m_6050_body_a	1095088	Piedi|P-|d6b4ac	Volto|P-|dcb7aa	Mani|P-|dbb7a9	Pelle|P-|e1c4b8
 bd_m_6050_shoes_a	-	Stivali|C-|c5c2be|+625e55
 hd_egg_a	-	Uovo|A-|a27a81
 hd_m_0300_a	-	Elmo|M-|bd8e97
 hd_m_0310_a	-	Insetto|A-|a8998c
 wp_a_5022_arrow_a	-	Frecce|W-2.0|
 wp_a_5022_quiver_a	-	Faretra|Wc3.0|
-c0010_a	1141523s	Pelliccia della bestia|Z-|634f38	Zampe e coda|Z-|4d3e2f	Maschera della bestia|Z-|806647	Cresta|Z-|4c3c29	Bocca|Z-|533b34	Dorso|Z-|775d41	Petto e ventre|Z-|4d3d2c
-c0010_shoulder_horn_a	1581775s	Corna|Z-|908b85	Base delle corna|Z-|5c4e3b
+c0010_a	1100877s	Pelliccia della bestia|Z-|634f38	Zampe e coda|Z-|4d3e2f	Maschera della bestia|Z-|806647	Cresta|Z-|4c3c29	Bocca|Z-|533b34	Dorso|Z-|775d41	Petto e ventre|Z-|4d3d2c
+c0010_shoulder_horn_a	1541129s	Corna|Z-|908b85	Base delle corna|Z-|5c4e3b
 c0010_fur_a	-	Criniera|Z-|66533a
-bd_m_7000_a	2267710	Tutina|Vs1.7|332e29|171511	Corazza|M-1.7|453c38|181512	Gonna|Vs1.7|282620|171611	Mantello|Vc1.7|3c3736|161616	Spallacci|M-1.7|594d49	Gambali e piedi|M-1.7|4e4441|181513	Elmo|M-1.7|504744|181613	Cosce|M-1.7|4c413e|171612	Fianchi|M-1.7|483f3b|171512	Gorgiera|M-1.7|423a37|181612	Artiglio|M-1.7|443a35|181511	Braccia|M-1.7|584e4b|191613	Cintura|Cc1.7|312d26|181610	Guanti|M-1.7|3b3531|181613	Ginocchiere|M-1.7|5a4e4a
+bd_m_7000_a	1718521	Tutina|Vs1.7|332e29|171511	Corazza|M-1.7|453c38|181512	Gonna|Vs1.7|282620|171611	Mantello|Vc1.7|3c3736|161616	Spallacci|M-1.7|594d49	Gambali e piedi|M-1.7|4e4441|181513	Elmo|M-1.7|504744|181613	Cosce|M-1.7|4c413e|171612	Guanti|M-1.7|564d49	Fianchi|M-1.7|483f3b|171512	Braccia|M-1.7|584e4b|191613	Gorgiera|M-1.7|423a37|181612	Cintura|Cc1.7|312d26|181610	Ginocchiere|M-1.7|5a4e4a

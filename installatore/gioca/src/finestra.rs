@@ -112,6 +112,7 @@ impl Tutto {
         let stato = match (serve, d.join("skin/dll/skin_personalizzate.dll").is_file()) {
             (true, false) => "Premi «Installa»: fa tutto da solo.",
             (true, true) => "Hai una versione diversa: «Installa» la aggiorna e tiene le tue cose.",
+            _ if boss::vecchio(d) => "Ora c'è tutta Daybreak: premi «Aggiorna Daybreak». Intanto si gioca senza.",
             _ => "Pronto",
         };
         Self { d: d.into(), disegno, k: 1., grande: false, sopra: None, scelto: None, premuto: None, lavoro: None, stato: stato.into(), fatto: None, nuova: None, voce, note, tasti: !0, segue: false, aiuto: false, liquido: None, riuscito: None, prima: Instant::now(), pacco, serve, domanda: None }
@@ -124,7 +125,7 @@ impl Tutto {
             scelto: self.scelto,
             gioca: if fa(Lavoro::Installa) { (Icona::Scarica, "Installo…".into()) } else if fa(Lavoro::Gioca) { (Icona::Ferma, "Annulla".into()) } else if self.serve { (Icona::Scarica, "Installa".into()) } else { (Icona::Gioca, "Gioca".into()) },
             aggiorna: if fa(Lavoro::Aggiorna) { (Icona::Aggiorna, "Un momento…".into()) } else if self.nuova.is_some() { (Icona::Scarica, "Scarica / Installa".into()) } else { (Icona::Aggiorna, "Aggiorna".into()) },
-            boss: if fa(Lavoro::Boss) { (Icona::Ferma, "Ferma".into()) } else if !boss::pronto(&self.d) { (Icona::Piu, "Aggiungi boss e armi".into()) } else if acceso(&self.d) { (Icona::Si, "Boss e armi: sì".into()) } else { (Icona::Piu, "Boss e armi: no".into()) },
+            boss: if fa(Lavoro::Boss) { (Icona::Ferma, "Ferma".into()) } else if !boss::pronto(&self.d) { (Icona::Piu, if boss::vecchio(&self.d) { "Aggiorna Daybreak" } else { "Aggiungi Daybreak" }.into()) } else if acceso(&self.d) { (Icona::Si, "Daybreak: sì".into()) } else { (Icona::Piu, "Daybreak: no".into()) },
             spenti: [!self.libero(Cosa::Gioca), !self.libero(Cosa::Aggiorna), !self.libero(Cosa::Boss)],
             stato: self.stato.clone(),
             fatto: self.fatto,
@@ -303,13 +304,13 @@ impl Tutto {
             Cosa::Boss => {
                 let p = self.d.join(SPENTO);
                 let spegni = acceso(&self.d);
-                let r = if spegni { fs::write(&p, "Boss e armi spenti dal launcher.\n") } else { fs::remove_file(&p) };
+                let r = if spegni { fs::write(&p, "Daybreak spenta dal launcher.\n") } else { fs::remove_file(&p) };
                 if r.is_ok() {
                     self.versa(q, spegni as u8 as f32, Some(!spegni));
                 }
                 self.stato = match r {
-                    Ok(()) if spegni => "Spenti: si gioca con i boss e le armi normali.".into(),
-                    Ok(()) => "Accesi. Per giocare insieme li devono avere accesi tutti.".into(),
+                    Ok(()) if spegni => "Spenta: si gioca con la mod da sola, e col suo salvataggio.".into(),
+                    Ok(()) => "Accesa, con un salvataggio a parte. Nel gruppo la devono avere accesa tutti.".into(),
                     Err(e) => format!("Non riesco a cambiare: {e}"),
                 };
             }
@@ -459,12 +460,12 @@ fn aggiungi(d: &Path, v: &Voce) -> std::result::Result<(String, bool), String> {
             boss::daybreak(&p).ok_or(format!("Lì non c'è Daybreak. Serve la {}: la si legge solo adesso, poi si può cancellare.", boss::VERSIONE_DAYBREAK))?
         }
     };
-    let mut percento = v.percento("Preparo boss e armi…");
+    let mut percento = v.percento("Preparo Daybreak…");
     boss::prepara(d, &gioco, &da, &mut |q, _| {
         percento(q);
         !v.fermo()
     })?;
-    Ok(("Boss e armi pronti. Daybreak non serve più: puoi anche cancellarlo.".into(), false))
+    Ok(("Daybreak è pronta. La copia che hai scaricato non serve più: puoi anche cancellarla.".into(), false))
 }
 /// La finestra di Windows per scegliere una cartella, o un file dei tipi dati.
 fn scegli(h: isize, titolo: &str, tipi: Option<&str>) -> Option<PathBuf> {
@@ -689,23 +690,23 @@ mod prove {
         let d = PathBuf::from(std::env::var("CA_FOTO").unwrap());
         let mut q = Disegno::nuovo().unwrap();
         let v = |b: (Icona, &str), stato: &str, fatto| Vista { grande: false, sopra: None, scelto: None, aggiorna: (Icona::Aggiorna, "Aggiorna".into()), boss: (b.0, b.1.into()), gioca: (Icona::Gioca, "Gioca".into()), spenti: [fatto != None, fatto != None, false], stato: stato.into(), fatto, versione: format!("Versione {}", novita::QUESTA), aiuto: false, liquido: None, domanda: None };
-        let mut grande = v((Icona::Si, "Boss e armi: sì"), "Questa copia di Daybreak e' diversa da quella che serve: 2.1.9 Hotfix-1. Il primo file diverso e' material/allmaterial.matbinbnd.dcx. Riprova con un'altra cartella, o scaricala di nuovo dal sito di chi la fa.", None);
+        let mut grande = v((Icona::Si, "Daybreak: sì"), "Questa copia di Daybreak e' diversa da quella che serve: 2.1.9 Hotfix-1. Il primo file diverso e' material/allmaterial.matbinbnd.dcx. Riprova con un'altra cartella, o scaricala di nuovo dal sito di chi la fa.", None);
         (grande.grande, grande.scelto, grande.sopra, grande.aggiorna) = (true, Some(Cosa::Boss), Some(Cosa::Gioca), (Icona::Scarica, "Scarica / Installa".into()));
-        let mut passi = v((Icona::Piu, "Aggiungi boss e armi"), "Pronto", None);
+        let mut passi = v((Icona::Piu, "Aggiungi Daybreak"), "Pronto", None);
         (passi.aiuto, passi.scelto) = (true, Some(Cosa::Capito));
         let versa = |dove, quanto, tempo| Some(Liquido { dove, quanto, forte: 1., tempo });
-        let mut meta = v((Icona::Ferma, "Ferma"), "Preparo boss e armi… 42%", Some(0.42));
+        let mut meta = v((Icona::Ferma, "Ferma"), "Preparo Daybreak… 42%", Some(0.42));
         meta.liquido = versa(Cosa::Boss, 0.42, 3.);
-        let mut quasi = v((Icona::Piu, "Aggiungi boss e armi"), "Scarico la versione nuova… 80%", Some(0.8));
+        let mut quasi = v((Icona::Piu, "Aggiungi Daybreak"), "Scarico la versione nuova… 80%", Some(0.8));
         (quasi.liquido, quasi.aggiorna.1, quasi.spenti) = (versa(Cosa::Aggiorna, 0.8, 5.), "Un momento…".into(), [true; 3]);
         // l'exe che si scarica: da installare, a meta', e con una domanda
-        let installa = |t: &str, stato: &str, fatto| { let mut x = v((Icona::Piu, "Aggiungi boss e armi"), stato, fatto); (x.gioca, x.spenti) = ((Icona::Scarica, t.into()), [fatto != None, fatto != None, true]); x };
+        let installa = |t: &str, stato: &str, fatto| { let mut x = v((Icona::Piu, "Aggiungi Daybreak"), stato, fatto); (x.gioca, x.spenti) = ((Icona::Scarica, t.into()), [fatto != None, fatto != None, true]); x };
         let mut meta_mod = installa("Installo…", "Installo… 62%", Some(0.62));
         meta_mod.liquido = versa(Cosa::Gioca, 0.62, 4.);
         let mut chiede = installa("Installo…", "Ci sono delle domande.", None);
         (chiede.liquido, chiede.scelto, chiede.spenti) = (versa(Cosa::Gioca, 0.16, 2.), Some(Cosa::Scelta(0, 3)), [true; 3]);
         chiede.domanda = Some(Arc::new(Domanda { titolo: "Vuoi giocare con gli altri?", testo: "Testo di prova su più righe: serve il file di un altro autore, che non è nella mod. Scaricalo dalla sua pagina e poi sceglilo qui: va bene anche lo zip così com'è.\n\nSenza si gioca da soli, e si può aggiungere dopo.", scelte: vec![(Icona::Piu, "Scegli il file"), (Icona::Scarica, "Apri la pagina"), (Icona::Gioca, "Gioco da solo")] }));
-        for (n, l, a, k, v) in [("6", 1080, 760, 1., installa("Installa", "Premi «Installa»: fa tutto da solo.", None)), ("7", 1080, 760, 1., meta_mod), ("8", 1080, 760, 1., chiede), ("5", 1080, 760, 1., quasi), ("1", 1080, 760, 1., v((Icona::Piu, "Aggiungi boss e armi"), "Pronto", None)), ("2", 1620, 1140, 1.5, meta), ("3", 2560, 1392, 1., grande), ("4", 1080, 760, 1., passi)] {
+        for (n, l, a, k, v) in [("6", 1080, 760, 1., installa("Installa", "Premi «Installa»: fa tutto da solo.", None)), ("7", 1080, 760, 1., meta_mod), ("8", 1080, 760, 1., chiede), ("5", 1080, 760, 1., quasi), ("1", 1080, 760, 1., v((Icona::Piu, "Aggiungi Daybreak"), "Pronto", None)), ("2", 1620, 1140, 1.5, meta), ("3", 2560, 1392, 1., grande), ("4", 1080, 760, 1., passi)] {
             tela(l, a, |dc, p| {
                 q.fai(dc, l, a, k, &v)?;
                 let da = Instant::now();

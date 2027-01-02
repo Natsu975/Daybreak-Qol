@@ -1,5 +1,5 @@
 //! La skin del drago per Wylder. Con la mod viaggia solo la parte nostra (skin/drago.lzms: modello, texture e pesi); scheletro,
-//! animazioni e stoffa si prendono dal costume che c'e' nel gioco di chi la usa. Si monta una volta, al primo avvio.
+//! animazioni, stoffa e mani si prendono da due costumi che ci sono nel gioco di chi la usa. Si monta una volta, al primo avvio.
 use super::{archivi::Archivi, boss::{applica, dentro, impronta, leggi, originale, Oodle}};
 use std::{fs, path::Path};
 
@@ -41,6 +41,16 @@ mod lzms {
         passa(Compress, h, d).unwrap()
     }
 }
+/// I file del gioco da cui si parte (i nomi separati da +), aperti e messi in fila, e l'impronta di tutti insieme.
+fn partenza(o: &Oodle, a: &Archivi, gioco: &Path, nomi: &str) -> Option<(Vec<u8>, [u8; 32])> {
+    let (mut tutto, mut impronte) = (vec![], vec![]);
+    for n in nomi.split('+') {
+        let t = originale(a, gioco, n)?;
+        impronte.extend(impronta(&t));
+        tutto.extend(dentro(o, n, &t)?);
+    }
+    Some((tutto, impronta(&impronte)))
+}
 /// Le righe attive dell'elenco: personaggio, posto, modello.
 fn righe(t: &str) -> Vec<[u16; 3]> {
     t.lines().filter_map(|l| l.split_whitespace().map_while(|x| x.parse().ok()).collect::<Vec<u16>>().get(..3)?.try_into().ok()).collect()
@@ -74,11 +84,11 @@ pub fn prepara(d: &Path, gioco: &Path, parla: &dyn Fn(&str)) -> Result<(), Strin
     for u in &v {
         let male = || format!("non riesco a preparare {}", u.nome);
         let x = u.diverso.as_ref().ok_or_else(male)?;
-        let t = originale(&a, gioco, u.da).ok_or_else(male)?;
-        if impronta(&t) != u.impronta {
+        let (t, io) = partenza(&o, &a, gioco, u.da).ok_or_else(male)?;
+        if io != u.impronta {
             return Err("il gioco e' stato aggiornato: serve una versione nuova della mod".into());
         }
-        let nuovo = applica(&dentro(&o, u.da, &t).ok_or_else(male)?, x.voci, x.nuovi, x.lungo).ok_or_else(male)?;
+        let nuovo = applica(&t, x.voci, x.nuovi, x.lungo).ok_or_else(male)?;
         if impronta(&nuovo) != u.finale {
             return Err(male());
         }
@@ -129,15 +139,15 @@ mod prove {
         b(&mut d, b"");
         d.extend(2u32.to_le_bytes());
         for l in ["", "_l"] {
-            let (nome, base) = (format!("parts/bd_m_{MODELLO}{l}.partsbnd.dcx"), format!("parts/bd_m_5000{l}.partsbnd.dcx"));
-            let (t, g) = (fs::read(da.join(nome.rsplit('/').next().unwrap())).unwrap(), originale(&a, &exe, &base).unwrap());
+            let (nome, base) = (format!("parts/bd_m_{MODELLO}{l}.partsbnd.dcx"), format!("parts/bd_m_5020{l}.partsbnd.dcx+parts/bd_m_5000{l}.partsbnd.dcx"));
+            let t = fs::read(da.join(nome.rsplit('/').next().unwrap())).unwrap();
             let (nuovo, testa) = o.apri(&t).unwrap();
-            let vecchio = dentro(&o, &base, &g).unwrap();
+            let (vecchio, io) = partenza(&o, &a, &exe, &base).unwrap();
             let (voci, nuovi) = super::super::boss::prove::confronta(&vecchio, &nuovo);
             println!("{nome}: {} KB, nostri {} KB, dal gioco {} KB", nuovo.len() >> 10, nuovi.len() >> 10, (nuovo.len() - nuovi.len()) >> 10);
             b(&mut d, nome.as_bytes());
             b(&mut d, base.as_bytes());
-            d.extend(impronta(&g));
+            d.extend(io);
             d.extend(impronta(&nuovo));
             d.extend(1u32.to_le_bytes());
             d.extend([0; 32]);

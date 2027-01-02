@@ -80,8 +80,8 @@ fn male(r: &str) -> bool {
     ["error", "warn", "non parte", "panic", "non riesco", "manca "].iter().any(|x| r.contains(x))
 }
 
-fn seguiti(d: &Path) -> [Seguito; 3] {
-    [Seguito::nuovo("avvio", "90", d.join("avvio.log")), Seguito::nuovo("server", "36", d.join("server/cl_server_redirector.log")), Seguito::nuovo("mod", "33", d.join("skin/dll/skin_personalizzate.log"))]
+fn seguiti(d: &Path) -> [Seguito; 4] {
+    [Seguito::nuovo("avvio", "90", d.join("avvio.log")), Seguito::nuovo("server", "36", d.join("server/cl_server_redirector.log")), Seguito::nuovo("server", "36", d.join("boss e armi/server/cl_server_redirector.log")), Seguito::nuovo("mod", "33", d.join("skin/dll/skin_personalizzate.log"))]
 }
 fn nuove(v: &mut [Seguito], io: &str) -> String {
     let mut t = String::new();
@@ -175,7 +175,7 @@ mod prove {
         assert!(nuove(&mut v, io).contains("da capo"));
         // di uno lunghissimo solo la fine, da una riga intera
         fs::write(&m, (0..40_000).map(|i| format!("riga {i}\n")).collect::<String>()).unwrap();
-        v[2] = Seguito::nuovo("mod", "33", m);
+        v[3] = Seguito::nuovo("mod", "33", m);
         let t = nuove(&mut v, io);
         assert!(t.ends_with("riga 39999\x1b[0m\r\n") && !t.contains("riga 5\x1b") && t.lines().all(|r| r.contains("mod    \x1b[0mriga ")));
         fs::remove_dir_all(d).unwrap();

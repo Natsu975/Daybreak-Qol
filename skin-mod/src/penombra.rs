@@ -169,7 +169,7 @@ pub fn c_e_il_simbolo() -> bool {
 fn uno_di(tutti: &'static [u8], quale: u8) -> &'static [u8] {
     tutti.chunks_exact(tutti.len() / 6).nth(quale.clamp(1, 6) as usize - 1).unwrap()
 }
-fn cerca(nome: &str) -> Option<usize> {
+pub fn cerca(nome: &str) -> Option<usize> {
     let mut gx = 0;
     parti::scorri_archivio(|n, g| {
         if n == nome {

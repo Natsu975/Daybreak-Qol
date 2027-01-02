@@ -1,4 +1,4 @@
-//! Mod menu (F9), dentro una spedizione qualsiasi, da soli o in gruppo: cinque pagine di trucchi. Si parte sempre con tutto normale
+//! Mod menu (Ctrl+Alt+F9), dentro una spedizione qualsiasi, da soli o in gruppo: cinque pagine di trucchi. Si parte sempre con tutto normale
 //! e niente viene salvato: chiuso il gioco non resta niente.
 //! Funzioni e indirizzi vengono da "Nightreign Tool" di Recycle (licenza MIT, vedi LICENZE-DI-ALTRI.md), riscritti qui dentro.
 //! Volo e no clip toccano la fisica del personaggio un fotogramma per volta, con interruttori che il gioco rimette a zero da solo.
@@ -861,7 +861,7 @@ impl Schermo for Stato {
                 z.linea(P::Tenue, x + 24.0, q + ALTA - 3.0, w - 48.0);
             }
             let n = nomi_tasti(self.fonte, self.ps);
-            z.guida(&[(vec![n.lb, n.rb], "Pagina"), (vec!["F9"], "Chiudi")]);
+            z.guida(&[(vec![n.lb, n.rb], "Pagina"), (vec!["Ctrl", "Alt", "F9"], "Chiudi")]);
         }
         z.finita(self.fuoco, self.fonte != Fonte::Mouse, None)
     }
@@ -997,10 +997,12 @@ unsafe fn guarda_f9(pila: usize) {
         NOSTRO.store(crate::lista::prepara_finestra(pila, &FOTOGRAMMA), SeqCst);
     }
 }
+/// Ctrl+Alt+F9: vale quando si preme F9 con gli altri due gia' giu'.
 fn premuto() -> bool {
     static PRIMA: AtomicBool = AtomicBool::new(false);
-    let ora = unsafe { windows::Win32::UI::Input::KeyboardAndMouse::GetAsyncKeyState(0x78) } < 0;
-    !PRIMA.swap(ora, SeqCst) && ora
+    let giu = |t: i32| unsafe { windows::Win32::UI::Input::KeyboardAndMouse::GetAsyncKeyState(t) } < 0;
+    let ora = giu(0x78);
+    !PRIMA.swap(ora, SeqCst) && ora && giu(0x11) && giu(0x12)
 }
 /// Quello che si usa, e i punti in cui il gioco legge e azzera gli interruttori della fisica.
 const CODICE: &[(usize, &[u8])] = &[
