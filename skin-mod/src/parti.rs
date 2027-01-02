@@ -1197,3 +1197,17 @@ mod prove {
         assert_eq!(somigliante("A_a|X_a|Y_a", &v), None);
     }
 }
+#[cfg(test)]
+mod prova_drago {
+    /// Le palette danno al drago gli stessi colori di Wylder, materiale per materiale.
+    #[test]
+    fn palette_sul_drago() {
+        let [vestiti, mantello, cuoio, armi, _] = super::pronte().1[0].colori;
+        let (k, v) = ("prova drago", super::voci(&["BD_M_7000_a"], &[]));
+        super::usa_pronto(k, &v, 0);
+        let d = super::di(k);
+        for (zona, c) in [("Tutina", vestiti), ("Gonna", vestiti), ("Mantello", mantello), ("Cintura", cuoio), ("Corazza", armi), ("Elmo", armi), ("Artiglio", armi)] {
+            assert_eq!(d.get(&format!("BD_M_7000_a#{zona}")), Some(&c), "{zona}");
+        }
+    }
+}

@@ -301,3 +301,4 @@ wp_a_5022_quiver_a	-	Faretra|Wc3.0|
 c0010_a	1141523s	Pelliccia della bestia|Z-|634f38	Zampe e coda|Z-|4d3e2f	Maschera della bestia|Z-|806647	Cresta|Z-|4c3c29	Bocca|Z-|533b34	Dorso|Z-|775d41	Petto e ventre|Z-|4d3d2c
 c0010_shoulder_horn_a	1581775s	Corna|Z-|908b85	Base delle corna|Z-|5c4e3b
 c0010_fur_a	-	Criniera|Z-|66533a
+bd_m_7000_a	2267710	Tutina|Vs1.7|332e29|171511	Corazza|M-1.7|453c38|181512	Gonna|Vs1.7|282620|171611	Mantello|Vc1.7|3c3736|161616	Spallacci|M-1.7|594d49	Gambali e piedi|M-1.7|4e4441|181513	Elmo|M-1.7|504744|181613	Cosce|M-1.7|4c413e|171612	Fianchi|M-1.7|483f3b|171512	Gorgiera|M-1.7|423a37|181612	Artiglio|M-1.7|443a35|181511	Braccia|M-1.7|584e4b|191613	Cintura|Cc1.7|312d26|181610	Guanti|M-1.7|3b3531|181613	Ginocchiere|M-1.7|5a4e4a
