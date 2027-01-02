@@ -1199,6 +1199,16 @@ mod prove {
 }
 #[cfg(test)]
 mod prova_drago {
+    /// Macrozone: le ossa delle ali vanno con l'armatura, la membrana con i vestiti.
+    #[test]
+    fn macrozone_del_drago() {
+        let t = crate::zone::di("BD_M_7000_a").unwrap();
+        let g = |c| t.zone.iter().filter(|z| z.gruppo == c).map(|z| z.nome).collect::<std::collections::BTreeSet<_>>();
+        assert_eq!(g('V'), ["Ali", "Gonna", "Tutina"].into());
+        assert_eq!(g('C'), ["Cintura"].into());
+        assert!(["Ossa delle ali", "Corna", "Corazza", "Spallacci", "Elmo"].iter().all(|n| g('M').contains(n)));
+        assert_eq!(t.zone.len(), 16);
+    }
     /// Le palette danno al drago gli stessi colori di Wylder, materiale per materiale.
     #[test]
     fn palette_sul_drago() {
@@ -1206,7 +1216,7 @@ mod prova_drago {
         let (k, v) = ("prova drago", super::voci(&["BD_M_7000_a"], &[]));
         super::usa_pronto(k, &v, 0);
         let d = super::di(k);
-        for (zona, c) in [("Tutina", vestiti), ("Gonna", vestiti), ("Mantello", mantello), ("Cintura", cuoio), ("Corazza", armi), ("Elmo", armi), ("Guanti", armi)] {
+        for (zona, c) in [("Tutina", vestiti), ("Gonna", vestiti), ("Ali", mantello), ("Cintura", cuoio), ("Corazza", armi), ("Ossa delle ali", armi), ("Corna", armi), ("Elmo", armi), ("Guanti", armi)] {
             assert_eq!(d.get(&format!("BD_M_7000_a#{zona}")), Some(&c), "{zona}");
         }
     }

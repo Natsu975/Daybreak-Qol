@@ -119,10 +119,12 @@ for v, k in (('h', 1), ('l', 2)):
             righe = ''.join(f'\t<SubTexture name="MENU_Intro_{m}.png" x="{X // k}" width="{w // k}" y="{Y // k}" height="{H // k}" originalWidth="{w}" originalHeight="{H}" half="{k - 1}"/>\r\n' for m, (X, Y, w, H) in POSTI.items())
             e['data'] = e['data'].replace(b'</TextureAtlas>', righe.encode() + b'</TextureAtlas>'); n += 1
         if b'name="MENU_ItemIcon_09000.png"' in e['data']:
-            # il ritratto della skin del drago, in un posto vuoto: l'immagine ce la mette la mod (nuove.rs)
-            X, Y = 2568, 2824; posti = [[int(re.search(rb' ' + q + rb'="(\d+)"', m[0])[1]) for q in (b'x', b'y', b'width', b'height')] for m in re.finditer(rb'<SubTexture [^>]*>', e['data'])]
-            assert b'MENU_ItemIcon_09007.png' not in e['data'] and not any(x < X + 162 and x + w > X - 2 and y < Y + 162 and y + h_ > Y - 2 for x, y, w, h_ in posti)
-            e['data'] = e['data'].replace(b'</TextureAtlas>', f'\t<SubTexture name="MENU_ItemIcon_09007.png" x="{X}" width="160" y="{Y}" height="160" originalWidth="160" originalHeight="160" half="0"/>\r\n'.encode() + b'</TextureAtlas>'); n += 1
+            # i due ritratti della skin del drago, in posti vuoti: le immagini ce le mette la mod (nuove.rs)
+            for nome, X, Y, W, H in ((b'09007', 2568, 2824, 160, 160), (b'09008', 2960, 2216, 420, 220)):
+                posti = [[int(re.search(rb' ' + q + rb'="(\d+)"', m[0])[1]) for q in (b'x', b'y', b'width', b'height')] for m in re.finditer(rb'<SubTexture [^>]*>', e['data'])]
+                assert nome not in e['data'] and not any(x < X + W + 2 and x + w > X - 2 and y < Y + H + 2 and y + h_ > Y - 2 for x, y, w, h_ in posti)
+                e['data'] = e['data'].replace(b'</TextureAtlas>', f'\t<SubTexture name="MENU_ItemIcon_{nome.decode()}.png" x="{X}" width="{W}" y="{Y}" height="{H}" originalWidth="{W}" originalHeight="{H}" half="0"/>\r\n'.encode() + b'</TextureAtlas>')
+            n += 1
     assert n == 2, f
     y = nr.rebnd(x, {e['id']: e['data'] for e in voci}); assert [(e['name'], e['data']) for e in nr.bnd(y)] == [(e['name'], e['data']) for e in voci]
     open(f'{a}/{f}', 'wb').write(nr.dcx(y, capo)); print(f, len(x), '->', len(y))

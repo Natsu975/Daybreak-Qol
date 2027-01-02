@@ -269,7 +269,7 @@ mod prove {
             fs::write(f, b"").unwrap();
         }
         assert!(t(Modo::Boss).is_err(), "pacchetto di una versione di prima");
-        fs::write(d.join("boss e armi/versione.txt"), "2").unwrap();
+        fs::write(d.join("boss e armi/versione.txt"), boss::QUALE).unwrap();
         let b = t(Modo::Boss).unwrap();
         assert!(b.matches("\nfile=").count() == 2 && b.matches("\ndll=").count() == 4 && b.contains("salvataggio=NR0000.cb2\n") && b.contains("rete=1"));
         assert!(b.find("skin/mod").or(b.find("skin\\mod")).unwrap() < b.find("boss e armi/mod").unwrap());

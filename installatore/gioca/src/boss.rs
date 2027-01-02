@@ -11,7 +11,7 @@ pub const FERMATO: &str = "Fermato: non e' cambiato niente.";
 const ELENCO: &str = "arena/boss_aggiunti.txt";
 /// Fino alla 2.0.5 c'erano solo boss e armi: quel pacchetto va rifatto.
 const FATTO: &str = "boss e armi/versione.txt";
-const QUALE: &str = "2";
+pub(crate) const QUALE: &str = "3";
 /// Quanto serve libero sul disco, in GB.
 pub const SPAZIO: u64 = 7;
 /// Il salvataggio di quando Daybreak e' acceso: ha reliquie ed effetti che il gioco da solo non conosce.

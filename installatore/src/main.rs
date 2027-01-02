@@ -421,6 +421,15 @@ mod prove {
         fs::create_dir_all(&d).unwrap();
         d
     }
+    /// Il numero nella schermata del titolo e' quello di questa versione: nel file (strumenti/crea_intro.py), nella mod che lo riscrive e nel launcher.
+    #[test]
+    fn versione_nel_titolo() {
+        let c_e = |d: &[u8], t: &str| d.windows(t.len()).any(|x| x == t.as_bytes());
+        let v = env!("CARGO_PKG_VERSION");
+        assert!(c_e(include_bytes!("../dati/intro/05_000_title.gfx"), &format!("Ascension Ver. {v}\0")), "rifare 05_000_title.gfx con crea_intro.py");
+        assert!(c_e(include_bytes!("../dati/skin_personalizzate.dll"), v), "ricompilare skin-mod");
+        assert!(c_e(include_bytes!("../dati/gioca.exe"), v), "ricompilare il launcher");
+    }
     #[test]
     fn nel_collegamento() {
         let t = "xx\"C:\\Giochi\\Città\\Daybreak.me3\"";

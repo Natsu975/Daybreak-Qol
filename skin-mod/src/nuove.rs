@@ -1,6 +1,6 @@
 //! Skin in piu' nello specchio: riga dell'elenco -> oggetto -> aspetto -> pezzi -> file parts/bd_m_NNNN.
 use crate::{gioco::*, penombra, scrivi, tabelle::*, tinta};
-use std::sync::{atomic::{AtomicU32, Ordering::SeqCst}, Mutex, OnceLock};
+use std::sync::{atomic::{AtomicU32, Ordering::SeqCst}, OnceLock};
 
 pub struct Skin {
     /// 0..9, nell'ordine del gioco.
@@ -11,13 +11,16 @@ pub struct Skin {
 }
 /// La skin del drago: l'unica con nome e ritratto suoi.
 const DRAGO: u16 = 7000;
-/// Il suo ritratto fra quelli degli oggetti: il posto e' scritto in 01_common_h/l.sblytbnd, l'immagine ce la mettiamo noi.
+/// Il suo ritratto fra quelli degli oggetti. Ogni skin ne ha due: quello quadrato col suo numero e quello largo col numero dopo.
+/// I posti sono scritti in 01_common_h/l.sblytbnd (`crea_intro.py`), le immagini ce le mettiamo noi.
 const RITRATTO: u16 = 9007;
 const FOGLIO: &str = "SB_ItemIcon_1";
 const FOGLIO_MISURE: [u32; 2] = [4096, 4096];
-const DOVE: [u32; 2] = [2568, 2824];
-const LATO: u32 = 160;
-static IMMAGINE: &[u8] = include_bytes!("../dati/icona_drago.bin");
+/// Angolo, misure e immagine in BC7.
+static RITRATTI: [([u32; 2], [u32; 2], &[u8]); 2] = [
+    ([2568, 2824], [160, 160], include_bytes!("../dati/icona_drago.bin")),
+    ([2960, 2216], [420, 220], include_bytes!("../dati/icona_drago_larga.bin")),
+];
 /// Il suo numero fra gli oggetti; 0 se non c'e'.
 static OGGETTO: AtomicU32 = AtomicU32::new(0);
 /// I testi coi nomi degli oggetti.
@@ -33,13 +36,11 @@ unsafe extern "system" fn testo(elenco: usize, numero: u32, categoria: u32) -> u
 }
 /// Il foglio dei ritratti resta sempre caricato: basta una volta.
 fn metti_ritratto() {
-    static TOLTO: Mutex<Option<tinta::Tolti>> = Mutex::new(None);
     for _ in 0..600 {
         std::thread::sleep(std::time::Duration::from_secs(1));
         let Some(r) = penombra::cerca(FOGLIO) else { continue };
-        let messo = tinta::metti_pezzi(r, FOGLIO_MISURE, &[DOVE], LATO, &[IMMAGINE]);
-        scrivi(&format!("[nuove] ritratto del drago: {:?}", messo.as_ref().err()));
-        *TOLTO.lock().unwrap() = messo.ok();
+        let messi = RITRATTI.iter().try_for_each(|(dove, misure, b)| tinta::metti_pezzo(r, FOGLIO_MISURE, *dove, *misure, b));
+        scrivi(&format!("[nuove] ritratti del drago: {}", messi.err().unwrap_or("messi".into())));
         return;
     }
 }
@@ -128,8 +129,10 @@ mod prove {
     /// BC7: sedici byte ogni quattro per quattro, e gli angoli vanno a quattro a quattro.
     #[test]
     fn ritratto() {
-        assert_eq!(super::IMMAGINE.len() as u32, super::LATO * super::LATO);
-        assert!(super::DOVE.iter().all(|x| x % 4 == 0 && x + super::LATO <= 4096));
+        for (dove, misure, b) in super::RITRATTI {
+            assert_eq!(b.len() as u32, misure[0] * misure[1]);
+            assert!(dove.iter().zip(misure).all(|(x, l)| x % 4 == 0 && l % 4 == 0 && x + l <= 4096));
+        }
     }
     #[test]
     fn legge_elenco() {

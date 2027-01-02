@@ -179,6 +179,11 @@ pub fn metti_pezzi(r: usize, misure: [u32; 2], dove: &[[u32; 2]], lato: u32, blo
     const BC7: [DXGI_FORMAT; 3] = [DXGI_FORMAT_BC7_TYPELESS, DXGI_FORMAT_BC7_UNORM, DXGI_FORMAT_BC7_UNORM_SRGB];
     unsafe { posa(r, misure, &BC7, dove, [lato; 2], blocchi, true) }.map_err(|x| x.to_string())?.and_then(|t| t.ok_or("copia mancante".into()))
 }
+/// Mette un pezzo solo, anche non quadrato, in BC7.
+pub fn metti_pezzo(r: usize, misure: [u32; 2], dove: [u32; 2], pezzo: [u32; 2], blocchi: &[u8]) -> std::result::Result<(), String> {
+    const BC7: [DXGI_FORMAT; 3] = [DXGI_FORMAT_BC7_TYPELESS, DXGI_FORMAT_BC7_UNORM, DXGI_FORMAT_BC7_UNORM_SRGB];
+    unsafe { posa(r, misure, &BC7, &[dove], pezzo, &[blocchi], false) }.map_err(|x| x.to_string())?.map(|_| ())
+}
 /// Riempie tutto un foglio del gioco, in BC7.
 pub fn metti_foglio(r: usize, misure: [u32; 2], blocchi: &[u8]) -> std::result::Result<(), String> {
     const BC7: [DXGI_FORMAT; 3] = [DXGI_FORMAT_BC7_TYPELESS, DXGI_FORMAT_BC7_UNORM, DXGI_FORMAT_BC7_UNORM_SRGB];
